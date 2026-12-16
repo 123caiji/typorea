@@ -128,7 +128,7 @@ Only active, public GitHub sponsors are listed here. Thank you to our private sp
 - Various [themes](https://123caiji.github.io/typorea/docs/themes): **Cadmium Light**, **Material Dark** etc.
 - Various editing modes: **Source Code mode**, **Typewriter mode**, **Focus mode**.
 - Paste images directly from clipboard.
-- **Typorea additions**: local `assets/` relative image workflow with an **Organize Image Assets** command (copy/rename/rewrite links, report missing/unused files), **Zen Mode** (hide sidebar + tab bar + focus mode), three extra built-in themes (**Midnight Neon**, **Aurora Night**, **Sakura Light**), and a **custom background wallpaper** (path/URL, opacity, blur, dim overlay) that layers on top of any theme. See [docs/TYPOREA_UPGRADE.md](docs/TYPOREA_UPGRADE.md).
+- **Typorea additions**: **Copy as Markdown** (menu / editor & reading context menus), local `assets/` relative image workflow with an **Organize Image Assets** command (copy/rename/rewrite links, report missing/unused files), **Zen Mode** (hide sidebar + tab bar + focus mode), three extra built-in themes (**Midnight Neon**, **Aurora Night**, **Sakura Light**), and a **custom background wallpaper** (path/URL, opacity, blur, dim overlay) that layers on top of any theme. See [docs/TYPOREA_UPGRADE.md](docs/TYPOREA_UPGRADE.md).
 
 ## Download and Installation
 

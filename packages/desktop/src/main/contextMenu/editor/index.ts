@@ -5,6 +5,7 @@ import {
   getPASTE,
   getCopyAsRich,
   getCopyAsHtml,
+  getCopyAsMarkdown,
   getPasteAsPlainText,
   getLookUp,
   SEPARATOR,
@@ -49,6 +50,7 @@ const getContextItems = (): MenuItemConstructorOptions[] => [
   SEPARATOR,
   getCopyAsRich(),
   getCopyAsHtml(),
+  getCopyAsMarkdown(),
   getPasteAsPlainText()
 ]
 
@@ -107,6 +109,7 @@ export const showEditorContextMenu = (
       'cutMenuItem',
       'copyMenuItem',
       'copyAsHtmlMenuItem',
+      'copyAsMarkdownMenuItem',
       'copyAsRichMenuItem'
     ])
     contextItems.forEach((item) => {

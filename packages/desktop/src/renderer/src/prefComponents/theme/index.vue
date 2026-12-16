@@ -67,13 +67,13 @@
         <div class="wallpaper-field">
           <label
             class="wallpaper-label"
-            for="setting-background-image"
+            for="setting-backgroundImage"
           >
             {{ t('preferences.theme.background.image') }}
           </label>
           <div class="wallpaper-input-row">
             <input
-              id="setting-background-image"
+              id="setting-backgroundImage"
               class="wallpaper-input"
               type="text"
               :value="backgroundImage"
@@ -103,12 +103,12 @@
         <div class="wallpaper-field">
           <label
             class="wallpaper-label"
-            for="setting-background-opacity"
+            for="setting-backgroundImageOpacity"
           >
             {{ t('preferences.theme.background.opacity') }} · {{ backgroundImageOpacity }}%
           </label>
           <input
-            id="setting-background-opacity"
+            id="setting-backgroundImageOpacity"
             class="wallpaper-range"
             type="range"
             min="0"
@@ -121,12 +121,12 @@
         <div class="wallpaper-field">
           <label
             class="wallpaper-label"
-            for="setting-background-blur"
+            for="setting-backgroundImageBlur"
           >
             {{ t('preferences.theme.background.blur') }} · {{ backgroundImageBlur }}px
           </label>
           <input
-            id="setting-background-blur"
+            id="setting-backgroundImageBlur"
             class="wallpaper-range"
             type="range"
             min="0"
@@ -139,12 +139,12 @@
         <div class="wallpaper-field">
           <label
             class="wallpaper-label"
-            for="setting-background-dim"
+            for="setting-backgroundImageDim"
           >
             {{ t('preferences.theme.background.dim') }} · {{ backgroundImageDim }}%
           </label>
           <input
-            id="setting-background-dim"
+            id="setting-backgroundImageDim"
             class="wallpaper-range"
             type="range"
             min="0"

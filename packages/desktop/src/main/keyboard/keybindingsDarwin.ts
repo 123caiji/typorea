@@ -29,6 +29,7 @@ const keybindings: Map<string, string> = new Map([
   ['edit.paste', 'Command+V'],
   ['edit.copy-as-rich', 'Command+Shift+C'],
   ['edit.copy-as-html', ''],
+  ['edit.copy-as-markdown', ''],
   ['edit.paste-as-plaintext', 'Command+Shift+V'],
   ['edit.select-all', 'Command+A'],
   ['edit.duplicate', 'Shift+Command+E'],

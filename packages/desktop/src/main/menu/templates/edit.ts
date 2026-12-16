@@ -85,6 +85,13 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
         }
       },
       {
+        label: t('menu.edit.copyAsMarkdown'),
+        accelerator: keybindings.getAccelerator(COMMANDS.EDIT_COPY_AS_MARKDOWN) ?? undefined,
+        click(_menuItem, browserWindow) {
+          actions.editorCopyAsMarkdown(browserWindow as BrowserWindow | undefined)
+        }
+      },
+      {
         id: 'pasteAsPlainTextMenuItem',
         label: t('menu.edit.pasteAsPlainText'),
         accelerator: keybindings.getAccelerator(COMMANDS.EDIT_PASTE_AS_PLAINTEXT) ?? undefined,

@@ -1102,9 +1102,13 @@ const handleSelectAll = () => {
 }
 
 // Rich copy sets text/html and text/plain; HTML copy puts source only in text/plain.
-const COPY_PASTE_METHOD_MAP: Record<string, 'copyAsRich' | 'copyAsHtml' | 'pasteAsPlainText'> = {
+const COPY_PASTE_METHOD_MAP: Record<
+  string,
+  'copyAsRich' | 'copyAsHtml' | 'copyAsMarkdown' | 'pasteAsPlainText'
+> = {
   copyAsRich: 'copyAsRich',
   copyAsHtml: 'copyAsHtml',
+  copyAsMarkdown: 'copyAsMarkdown',
   pasteAsPlainText: 'pasteAsPlainText'
 }
 const handleCopyPaste = (type: unknown) => {
@@ -1925,6 +1929,11 @@ onMounted(() => {
             enabled: hasSelection,
             click: () => muya.copyAsHtml()
           },
+          {
+            label: t('menu.edit.copyAsMarkdown'),
+            enabled: hasSelection,
+            click: () => muya.copyAsMarkdown()
+          },
           { label: t('menu.edit.selectAll'), click: () => muya.selectAll() },
           ...(href
             ? [
@@ -1998,6 +2007,7 @@ onMounted(() => {
   bus.on('editor-focus', focusEditor)
   bus.on('copyAsRich', handleCopyPaste)
   bus.on('copyAsHtml', handleCopyPaste)
+  bus.on('copyAsMarkdown', handleCopyPaste)
   bus.on('pasteAsPlainText', handleCopyPaste)
   bus.on('duplicate', handleParagraph)
   bus.on('createParagraph', handleParagraph)
@@ -2172,6 +2182,7 @@ onBeforeUnmount(() => {
   bus.off('editor-focus', focusEditor)
   bus.off('copyAsRich', handleCopyPaste)
   bus.off('copyAsHtml', handleCopyPaste)
+  bus.off('copyAsMarkdown', handleCopyPaste)
   bus.off('pasteAsPlainText', handleCopyPaste)
   bus.off('duplicate', handleParagraph)
   bus.off('createParagraph', handleParagraph)

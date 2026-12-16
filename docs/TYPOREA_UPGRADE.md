@@ -64,6 +64,22 @@ Markdown 中写入 `assets/xxx.png` 这样的相对路径，移动整个文件�
 
 **安全边界**：不删除任何文件、不越过 `assets/` 目录、不处理代码块示例。
 
+### 1.6 复制为 Markdown（新增）
+
+**入口**：
+- 菜单 `编辑 → 复制为 Markdown`（原生菜单 `mt::editor-edit-action` `copyAsMarkdown`）
+- **编辑区右键菜单**：`复制为 Markdown`
+- **阅读模式右键菜单**：`复制为 Markdown`（有选区时可用）
+- 命令标识：`edit.copy-as-markdown`（已注册到主进程 CommandManager；快捷键默认留空，可自定义）
+
+**行为**：复制**选区对应的 Markdown 源码**（标题 `#`、粗体 `**`、行内代码反引号、
+列表 `-`、图片 `![alt](src)` 等完整语法），而不是所见即所得的富文本/纯文本。
+底层复用 muya 的 `copyAsMarkdown()`（与 `copyAsRich` / `copyAsHtml` 同一套剪贴板管线）。
+
+**同时补齐**：设置搜索注册表新增壁纸 4 项（`backgroundImage` / `backgroundImageOpacity` /
+`backgroundImageBlur` / `backgroundImageDim`，含 wallpaper/background/壁纸/透明度/模糊/蒙层等别名），
+偏好设置搜索现在能直接定位并滚动到对应壁纸控件。
+
 ---
 
 ## 2. 极简专注模式（Typora 风格）
@@ -128,6 +144,7 @@ Markdown 中写入 `assets/xxx.png` 这样的相对路径，移动整个文件�
 | 新增单元测试（3 文件 / 22 个用例） | ✅ 22 passed |
 | 主题产物关键字核对 | ✅ `0b1020` / `aurora` / `midnight` / `sakura` 等进入构建产物 |
 | 偏好 schema 校验 | ✅ 新键均通过 `PreferenceFile` 校验（类型/范围合法） |
+| Copy as Markdown 实测（Playwright Electron） | ✅ 全选后触发 `copyAsMarkdown`，剪贴板为完整 Markdown 源码（标题/加粗/行内代码/列表/图片均正确） |
 
 ### 测试覆盖（4 文件 / 25 个用例，全部通过）
 

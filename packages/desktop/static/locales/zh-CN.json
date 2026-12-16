@@ -54,7 +54,8 @@
       "screenshot": "截图",
       "lineEnding": "行结束符",
       "lineEndingCrlf": "CRLF (Windows)",
-      "lineEndingLf": "LF (Unix/macOS)"
+      "lineEndingLf": "LF (Unix/macOS)",
+      "copyAsMarkdown": "复制为 Markdown"
     },
     "paragraph": {
       "title": "段落",
@@ -222,7 +223,8 @@
       "copyPath": "复制路径",
       "showInFolder": "在文件夹中显示",
       "showInSideBar": "在侧边栏中显示"
-    }
+    },
+    "copyAsMarkdown": "复制为 Markdown"
   },
   "search": {
     "searchPlaceholder": "搜索",
@@ -842,7 +844,8 @@
       "findPrevious": "查找上一个",
       "replace": "替换",
       "findInFolder": "在文件夹中查找",
-      "screenshot": "截图"
+      "screenshot": "截图",
+      "copyAsMarkdown": "复制为 Markdown"
     },
     "paragraph": {
       "heading1": "标题 1",

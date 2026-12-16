@@ -396,6 +396,27 @@ export const preferenceDefinitions: Record<string, PreferenceDefinition> = {
     "category": "images",
     "label": "preferences.image.uploader.scriptLocation",
     "fallback": "imageUploader"
+  },
+  "backgroundImage": {
+    "category": "appearance",
+    "label": "preferences.theme.background.image",
+    "notes": "preferences.theme.background.note",
+    "aliases": ["wallpaper", "background", "壁纸", "背景"]
+  },
+  "backgroundImageOpacity": {
+    "category": "appearance",
+    "label": "preferences.theme.background.opacity",
+    "aliases": ["wallpaper", "opacity", "透明度", "壁纸"]
+  },
+  "backgroundImageBlur": {
+    "category": "appearance",
+    "label": "preferences.theme.background.blur",
+    "aliases": ["wallpaper", "blur", "模糊", "壁纸"]
+  },
+  "backgroundImageDim": {
+    "category": "appearance",
+    "label": "preferences.theme.background.dim",
+    "aliases": ["wallpaper", "dim", "overlay", "蒙层", "压暗", "壁纸"]
   }
 }
 
