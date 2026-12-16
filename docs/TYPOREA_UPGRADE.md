@@ -295,3 +295,25 @@ pnpm --filter typorea test:unit # 单元测试
 | 真实文档空白实测 | ✅ `.mu-container` padding-bottom=64px；scrollHeight=1468、clientHeight=706、maxScrollTop=762.4；滚到底正文末尾距编辑器底 64px（修复前 738px 空白） |
 | 侧栏双标签实测 | ✅ 侧栏宽 280px，标签「文件」「大纲」各 112px、单行不换行；默认文件视图显示已打开文件树；点大纲切换后显示目录树（目录说明…/三条链路/动手前必读），页面无 `.document-outline` 常驻面板 |
 | 文件关联实测 | ✅ `HKCR\MarkText.Markdown\DefaultIcon` = `...\typorea-markdown.ico,0`，打开命令指向 `Typorea.exe` |
+
+
+---
+
+## 9. 侧边栏收起/展开按钮 · 编辑区加宽（2026-12-16 第三次迭代）
+
+### 9.1 侧边栏收起 / 展开按钮
+- **侧栏头部**（`sideBar/index.vue`）：搜索按钮右侧新增 `DArrowLeft` 收起按钮（28×28，tooltip / aria-label「收起侧栏」），
+  点击调用 `SET_LAYOUT({ showSideBar:false })` 并同步菜单勾选状态。
+- **标题栏左上角**（`titleBar/index.vue`）新增常驻切换按钮：原生标题栏模式使用 `.native-sidebar-toggle`
+  （绝对定位 left 8px / top 2px），自定义标题栏模式放在 `.left-toolbar` 菜单按钮后；
+  侧栏展开显示 `DArrowLeft`（收起侧栏），收起显示 `DArrowRight`（展开侧栏），`aria-pressed` 同步状态。
+- 新增 i18n 键 `sideBar.actions.collapseSidebar` / `sideBar.actions.expandSidebar`（中英 + 其余 12 语言英文回退），
+  `pnpm minify-locales` 校验通过。
+- 实测：收起后 `.side-bar` 宽度 280 → 0，标题栏按钮 aria-label 切换为「展开侧栏」；再次点击恢复 280px。
+
+### 9.2 编辑区宽度放大
+- 默认 `--editorAreaWidth` 从 `820px` 改为 `min(1160px, 100%)`（`assets/styles/index.css` 与 `dark.theme.css`），
+  内容列在宽屏上最多 1160px、窄屏时占满可用宽度并自动扣除侧栏宽度；正文可用宽度 696px → 1036px（+49%）。
+- 用户自定义「编辑器行宽」偏好仍通过 `setEditorWidth` 覆盖默认值。
+- 实测（1536×900 视口，侧栏展开）：`.mu-container` 宽 1160px，左距 324px、右距 52px；
+  收起侧栏后内容列居中（左右各 188px 级别），不再出现原先 820px 列两侧大片空白。

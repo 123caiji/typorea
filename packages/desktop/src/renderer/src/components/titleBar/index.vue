@@ -13,6 +13,24 @@
         { isOsx: isOsx }
       ]"
     >
+      <icon-tooltip
+        v-if="!showCustomTitleBar && !isOsx"
+        :content="showSideBar ? t('sideBar.actions.collapseSidebar') : t('sideBar.actions.expandSidebar')"
+      >
+        <button
+          type="button"
+          class="plain-button titlebar-sidebar-toggle native-sidebar-toggle title-no-drag"
+          :class="{ 'is-open': showSideBar }"
+          :aria-label="showSideBar ? t('sideBar.actions.collapseSidebar') : t('sideBar.actions.expandSidebar')"
+          :aria-pressed="showSideBar"
+          @click.stop="toggleSideBar"
+        >
+          <el-icon :size="16">
+            <DArrowLeft v-if="showSideBar" />
+            <DArrowRight v-else />
+          </el-icon>
+        </button>
+      </icon-tooltip>
       <div
         v-if="titleBarStyle !== 'native' || isOsx"
         class="title"
@@ -60,6 +78,24 @@
         >
           <span class="text-center-vertical">&#9776;</span>
         </button>
+        <icon-tooltip
+          v-if="showCustomTitleBar"
+          :content="showSideBar ? t('sideBar.actions.collapseSidebar') : t('sideBar.actions.expandSidebar')"
+        >
+          <button
+            type="button"
+            class="plain-button titlebar-sidebar-toggle custom-sidebar-toggle title-no-drag"
+            :class="{ 'is-open': showSideBar }"
+            :aria-label="showSideBar ? t('sideBar.actions.collapseSidebar') : t('sideBar.actions.expandSidebar')"
+            :aria-pressed="showSideBar"
+            @click.stop="toggleSideBar"
+          >
+            <el-icon :size="16">
+              <DArrowLeft v-if="showSideBar" />
+              <DArrowRight v-else />
+            </el-icon>
+          </button>
+        </icon-tooltip>
         <document-statistics
           v-if="wordCount"
           :pathname="pathname"
@@ -154,7 +190,7 @@ import { pathBreadcrumb } from './pathBreadcrumb'
 import { buildWindowTitle } from './windowTitle'
 import { useEditorStore } from '@/store/editor'
 import { useI18n } from 'vue-i18n'
-import { ArrowRight } from '@element-plus/icons-vue'
+import { ArrowRight, DArrowLeft, DArrowRight } from '@element-plus/icons-vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import DocumentStatistics from './documentStatistics.vue'
 import type { FileWordCount } from '@shared/types/files'
@@ -206,7 +242,7 @@ onMounted(async () => {
 })
 
 const { titleBarStyle } = storeToRefs(preferencesStore)
-const { showTabBar } = storeToRefs(layoutStore)
+const { showTabBar, showSideBar } = storeToRefs(layoutStore)
 
 const paths = computed(() => pathBreadcrumb(props.pathname ?? '', PATH_SEPARATOR))
 
@@ -225,6 +261,11 @@ watch(
   },
   { immediate: true }
 )
+
+const toggleSideBar = (): void => {
+  layoutStore.TOGGLE_LAYOUT_ENTRY('showSideBar')
+  layoutStore.DISPATCH_LAYOUT_MENU_ITEMS()
+}
 
 const handleCloseClick = () => {
   window.electron.windowControl.close()
@@ -416,6 +457,41 @@ div.title > span > .path > bdi > span {
 
 .title-no-drag {
   -webkit-app-region: no-drag;
+}
+
+.titlebar-sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--editorColor50);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.titlebar-sidebar-toggle:hover {
+  color: var(--editorColor);
+  background: var(--sideBarItemHoverBgColor);
+}
+
+.titlebar-sidebar-toggle.is-open {
+  color: var(--editorColor80);
+}
+
+.left-toolbar .titlebar-sidebar-toggle {
+  align-self: center;
+}
+
+.native-sidebar-toggle {
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  z-index: 4;
+  height: calc(var(--titleBarHeight) - 4px);
 }
 .frameless-titlebar-button {
   position: relative;

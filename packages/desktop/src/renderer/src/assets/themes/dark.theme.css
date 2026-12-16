@@ -84,7 +84,7 @@
   --floatBorderColor: rgba(255, 255, 255, 0.08);
   --floatShadow: rgba(0, 0, 0, 0.35) 0 0 0 1px, rgba(0, 0, 0, 0.45) 0 18px 48px -12px;
   --maskColor: rgba(5, 8, 16, 0.72);
-  --editorAreaWidth: 820px;
+  --editorAreaWidth: min(1160px, 100%);
 
   --theme-color: var(--themeColor);
   --highlight-color: var(--highlightColor);

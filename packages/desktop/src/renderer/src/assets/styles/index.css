@@ -1,6 +1,6 @@
 :root {
   --titleBarHeight: 32px;
-  --editorAreaWidth: 820px;
+  --editorAreaWidth: min(1160px, 100%);
 
   --themeColor: #5b6cff;
   --themeColor90: rgba(91, 108, 255, 0.9);

@@ -300,6 +300,10 @@
       "label": "侧栏视图",
       "files": "文件",
       "outline": "大纲"
+    },
+    "actions": {
+      "collapseSidebar": "收起侧栏",
+      "expandSidebar": "展开侧栏"
     }
   },
   "titleBar": {

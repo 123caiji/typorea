@@ -300,6 +300,10 @@
       "label": "Sidebar views",
       "files": "Files",
       "outline": "Outline"
+    },
+    "actions": {
+      "collapseSidebar": "Collapse sidebar",
+      "expandSidebar": "Expand sidebar"
     }
   },
   "titleBar": {

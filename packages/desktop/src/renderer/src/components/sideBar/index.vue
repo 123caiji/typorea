@@ -45,6 +45,16 @@
           <Search aria-hidden="true" />
         </button>
       </icon-tooltip>
+      <icon-tooltip :content="t('sideBar.actions.collapseSidebar')">
+        <button
+          type="button"
+          class="plain-button collapse-button"
+          :aria-label="t('sideBar.actions.collapseSidebar')"
+          @click="collapseSideBar"
+        >
+          <DArrowLeft aria-hidden="true" />
+        </button>
+      </icon-tooltip>
     </div>
     <div class="sidebar-content">
       <template v-if="rightColumn === 'files'">
@@ -101,7 +111,7 @@ import { useLayoutStore } from '@/store/layout'
 import { useProjectStore } from '@/store/project'
 import { useEditorStore } from '@/store/editor'
 
-import { Search, Setting, Plus } from '@element-plus/icons-vue'
+import { Search, Setting, Plus, DArrowLeft } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import Tree from './tree.vue'
 import Toc from './toc.vue'
@@ -180,6 +190,11 @@ const showFilesTab = (): void => {
 
 const showOutlineTab = (): void => {
   layoutStore.SET_SIDE_BAR_VIEW('toc')
+}
+
+const collapseSideBar = (): void => {
+  layoutStore.SET_LAYOUT({ showSideBar: false })
+  layoutStore.DISPATCH_LAYOUT_MENU_ITEMS()
 }
 
 const openSearch = (): void => {
@@ -277,6 +292,15 @@ const returnToFiles = (restoreFocus = true): void => {
   align-items: center;
   gap: 4px;
   min-width: 0;
+}
+
+.collapse-button {
+  flex: 0 0 28px;
+  color: var(--sideBarTextColor);
+}
+
+.collapse-button:hover {
+  color: var(--sideBarColor);
 }
 
 .sidebar-tab {
