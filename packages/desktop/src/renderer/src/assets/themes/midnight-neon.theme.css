@@ -1,0 +1,147 @@
+:root {
+  --themeColor: #7c9cff;
+  --themeColor90: rgba(124, 156, 255, 0.9);
+  --themeColor80: rgba(124, 156, 255, 0.8);
+  --themeColor70: rgba(124, 156, 255, 0.7);
+  --themeColor60: rgba(124, 156, 255, 0.6);
+  --themeColor50: rgba(124, 156, 255, 0.5);
+  --themeColor40: rgba(124, 156, 255, 0.4);
+  --themeColor30: rgba(124, 156, 255, 0.3);
+  --themeColor20: rgba(124, 156, 255, 0.2);
+  --themeColor10: rgba(124, 156, 255, 0.1);
+
+  --highlightColor: rgba(124, 156, 255, 0.35);
+  --selectionColor: rgba(124, 156, 255, 0.3);
+  --editorColor: rgba(226, 232, 245, 0.88);
+  --editorColor80: rgba(226, 232, 245, 0.92);
+  --editorColor60: rgba(226, 232, 245, 0.7);
+  --editorColor50: rgba(226, 232, 245, 0.55);
+  --editorColor40: rgba(226, 232, 245, 0.4);
+  --editorColor30: rgba(226, 232, 245, 0.3);
+  --editorColor10: rgba(226, 232, 245, 0.12);
+  --editorColor04: rgba(226, 232, 245, 0.05);
+  --editorBgColor: #0b1020;
+  --deleteColor: #ff6b9d;
+  --iconColor: rgba(226, 232, 245, 0.7);
+  --codeBgColor: rgba(124, 156, 255, 0.14);
+  --codeBlockBgColor: #151b2e;
+  --codeBlockColor: #dbe4ff;
+  --footnoteBgColor: rgba(226, 232, 245, 0.05);
+  --inputBgColor: rgba(226, 232, 245, 0.08);
+  --focusColor: var(--themeColor);
+
+  --buttonFontColor: rgba(226, 232, 245, 0.85);
+  --buttonBgColor: #141b2d;
+  --buttonBorder: 1px solid rgba(124, 156, 255, 0.28);
+  --buttonShadow: none;
+  --buttonFontColorHover: #ffffff;
+  --buttonBgColorHover: #1b2440;
+  --buttonBorderHover: 1px solid rgba(124, 156, 255, 0.5);
+  --buttonFontColorActive: #ffffff;
+  --buttonBgColorActive: #1e2a4a;
+  --buttonBorderActive: 1px solid rgba(124, 156, 255, 0.5);
+  --buttonFocusBorder: 1px solid var(--themeColor);
+
+  --buttonPrimaryFontColor: #0b1020;
+  --buttonPrimaryBgColor: var(--themeColor);
+  --buttonPrimaryBorder: none;
+  --buttonPrimaryShadow: 0 0 12px 0 rgba(124, 156, 255, 0.35);
+  --buttonPrimaryFontColorHover: #0b1020;
+  --buttonPrimaryBgColorHover: #93aeff;
+  --buttonPrimaryBorderHover: none;
+  --buttonPrimaryFontColorActive: #0b1020;
+  --buttonPrimaryBgColorActive: #6a8bf0;
+  --buttonPrimaryBorderActive: none;
+  --buttonPrimaryFocusBorder: none;
+  --buttonPrimaryFocusShadow: inset 0 0 0 1px rgba(11, 16, 32, 0.5), 0 0 0 1px var(--themeColor);
+  --tableBorderColor: rgba(124, 156, 255, 0.22);
+
+  --headingColor: #e2e8f5;
+  --h1Color: #7c9cff;
+  --h2Color: #b388ff;
+  --h3Color: #4dd0e1;
+  --h4Color: #ff8a80;
+  --h5Color: #ffd166;
+  --h6Color: #9aa7c7;
+  --blockquoteTextColor: rgba(226, 232, 245, 0.6);
+  --blockquoteBorderColor: #7c9cff;
+  --hrColor: rgba(226, 232, 245, 0.15);
+  --linkColor: #7c9cff;
+  --strongColor: #ffffff;
+  --emColor: #b388ff;
+  --listMarkerColor: #7c9cff;
+
+  --sideBarColor: rgba(226, 232, 245, 0.7);
+  --sideBarIconColor: var(--iconColor);
+  --sideBarTitleColor: rgba(226, 232, 245, 0.95);
+  --sideBarTextColor: rgba(226, 232, 245, 0.5);
+  --sideBarBgColor: rgba(15, 22, 40, 0.95);
+  --sideBarItemHoverBgColor: rgba(124, 156, 255, 0.12);
+  --itemBgColor: rgba(124, 156, 255, 0.14);
+
+  --floatFontColor: rgba(226, 232, 245, 0.8);
+  --floatBgColor: #141b2d;
+  --floatHoverColor: rgba(124, 156, 255, 0.12);
+  --floatBorderColor: rgba(124, 156, 255, 0.2);
+  --maskColor: rgba(5, 8, 18, 0.7);
+  --editorAreaWidth: 860px;
+
+  --theme-color: var(--themeColor);
+  --highlight-color: var(--highlightColor);
+  --selection-color: var(--selectionColor);
+  --editor-color: var(--editorColor);
+  --editor-color-80: var(--editorColor80);
+  --editor-color-50: var(--editorColor50);
+  --editor-color-30: var(--editorColor30);
+  --editor-color-10: var(--editorColor10);
+  --editor-color-04: var(--editorColor04);
+  --editor-bg-color: var(--editorBgColor);
+  --editor-area-width: var(--editorAreaWidth);
+  --delete-color: var(--deleteColor);
+  --icon-color: var(--iconColor);
+  --code-block-bg-color: var(--codeBlockBgColor);
+  --code-block-color: var(--codeBlockColor);
+  --table-border-color: var(--tableBorderColor);
+  --input-bg-color: var(--inputBgColor);
+  --button-font-color: var(--buttonFontColor);
+  --button-bg-color: var(--buttonBgColor);
+  --button-border: var(--buttonBorder);
+  --button-bg-color-hover: var(--buttonBgColorHover);
+  --button-border-hover: var(--buttonBorderHover);
+  --button-bg-color-active: var(--buttonBgColorActive);
+  --button-border-active: var(--buttonBorderActive);
+  --button-border-focus: var(--button-border);
+  --float-bg-color: var(--floatBgColor);
+  --float-hover-color: var(--floatHoverColor);
+  --float-border-color: var(--floatBorderColor);
+  --float-shadow: rgb(0 0 0 / 45%) 0 0 0 1px, rgb(0 0 0 / 35%) 0 8px 24px;
+  --link-color: var(--linkColor);
+  --h1-color: var(--h1Color);
+  --h2-color: var(--h2Color);
+  --h3-color: var(--h3Color);
+  --h4-color: var(--h4Color);
+  --h5-color: var(--h5Color);
+  --h6-color: var(--h6Color);
+  --blockquote-text-color: var(--blockquoteTextColor);
+  --blockquote-border-color: var(--blockquoteBorderColor);
+  --strong-color: var(--strongColor);
+  --em-color: var(--emColor);
+  --list-marker-color: var(--listMarkerColor);
+  --hr-color: var(--hrColor);
+}
+
+.editor-tabs {
+  box-shadow: none !important;
+}
+
+.tabs-container > li {
+  border-right: 1px solid rgba(124, 156, 255, 0.16) !important;
+  background: var(--editorBgColor) !important;
+}
+
+.mu-thematic-break:not(.mu-active)::before {
+  width: 50%;
+  left: 50%;
+  border-top: 2px dashed var(--editor-color-50);
+  transform: translateX(-50%) translateY(-50%);
+}

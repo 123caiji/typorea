@@ -1,0 +1,105 @@
+import log from 'electron-log'
+import type { Encoding } from 'common/encoding'
+
+type CedDetector = (buffer: Buffer) => string
+
+// `ced` ships no prebuilt binary; load lazily so a machine without C++ build
+// tools can still launch Typorea (auto encoding detection simply degrades).
+let cedDetector: CedDetector | null | undefined
+const getCedDetector = (): CedDetector | null => {
+  if (cedDetector !== undefined) return cedDetector
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('ced') as CedDetector | { default?: CedDetector }
+    const fn = typeof mod === 'function' ? mod : mod?.default
+    cedDetector = typeof fn === 'function' ? fn : null
+  } catch (error) {
+    log.warn('ced native module unavailable; encoding auto-detection disabled:', error)
+    cedDetector = null
+  }
+  return cedDetector
+}
+
+const CED_ICONV_ENCODINGS: Record<string, string> = {
+  'BIG5-CP950': 'big5',
+  KSC: 'euckr',
+  'ISO-2022-KR': 'euckr',
+  GB: 'gb2312',
+  ISO_2022_CN: 'gb2312',
+
+  Unicode: 'utf8',
+
+  // ISO-2022-JP is 7-bit, so decoding it as UTF-8 at least keeps the bytes
+  // intact on save; iconv-lite has no ISO-2022-JP codec.
+  JIS: 'utf8',
+
+  // ced is only consulted once the buffer failed UTF-8 validation, so these
+  // must never map back to utf8: decoding would replace the non-UTF-8 bytes
+  // with U+FFFD and the next save would lose them. ced reports Latin-1 and
+  // Windows-1252 text as ASCII; cp1252 is a superset of both.
+  SJS: 'shiftjis',
+  shiftjis: 'shiftjis',
+  'ASCII-7-bit': 'cp1252',
+  ASCII: 'cp1252',
+  MACINTOSH: 'macintosh'
+}
+
+const BOM_ENCODINGS: Record<string, number[]> = {
+  utf8: [0xef, 0xbb, 0xbf],
+  utf16be: [0xfe, 0xff],
+  utf16le: [0xff, 0xfe]
+}
+
+const checkSequence = (buffer: Buffer, sequence: number[]): boolean => {
+  if (buffer.length < sequence.length) {
+    return false
+  }
+  return sequence.every((v, i) => v === buffer[i])
+}
+
+// `ced` occasionally misdetects a valid UTF-8 file as a legacy double-byte
+// encoding (notably GBK), mojibaking multi-byte text — e.g. Greek µ/κ/α become
+// CJK 碌/魏/伪 (#3151). A NUL byte signals binary / BOM-less UTF-16, not a UTF-8
+// text file.
+const isLikelyUtf8 = (buffer: Buffer): boolean => {
+  if (buffer.includes(0)) {
+    return false
+  }
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(buffer)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const guessEncoding = (buffer: Buffer, autoGuessEncoding: boolean): Encoding => {
+  const isBom = false
+  let encoding = 'utf8'
+
+  for (const [key, value] of Object.entries(BOM_ENCODINGS)) {
+    if (checkSequence(buffer, value)) {
+      return { encoding: key, isBom: true }
+    }
+  }
+
+  if (autoGuessEncoding) {
+    // A file that is already valid UTF-8 must be decoded as UTF-8, regardless
+    // of what `ced` heuristically guesses (#3151).
+    if (isLikelyUtf8(buffer)) {
+      return { encoding: 'utf8', isBom }
+    }
+    const ced = getCedDetector()
+    if (!ced) {
+      // No detector available: keep the safe UTF-8 default rather than crashing.
+      return { encoding: 'utf8', isBom }
+    }
+    encoding = ced(buffer)
+    if (CED_ICONV_ENCODINGS[encoding]) {
+      encoding = CED_ICONV_ENCODINGS[encoding]
+    } else {
+      encoding = encoding.toLowerCase().replace(/[-_]/g, '')
+    }
+  }
+  return { encoding, isBom }
+}

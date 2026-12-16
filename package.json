@@ -1,0 +1,73 @@
+{
+  "name": "typorea-monorepo",
+  "version": "0.25.0-dev",
+  "description": "Typorea monorepo root",
+  "private": true,
+  "homepage": "https://github.com/123caiji/typorea",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "postinstall": "tsx scripts/postinstall.ts",
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "minify-locales": "tsx scripts/minify-locales.ts",
+    "rebuild-native": "pnpm --filter typorea rebuild-native",
+    "start": "pnpm --filter typorea start",
+    "dev": "pnpm --filter typorea dev",
+    "build": "pnpm --filter typorea build",
+    "build:unpack": "pnpm --filter typorea build:unpack",
+    "build:win": "pnpm --filter typorea build:win",
+    "build:win:x64": "pnpm --filter typorea build:win:x64",
+    "build:win:arm64": "pnpm --filter typorea build:win:arm64",
+    "build:mac": "pnpm --filter typorea build:mac",
+    "build:mac:x64": "pnpm --filter typorea build:mac:x64",
+    "build:mac:arm64": "pnpm --filter typorea build:mac:arm64",
+    "build:linux": "pnpm --filter typorea build:linux",
+    "build:linux:x64": "pnpm --filter typorea build:linux:x64",
+    "build:linux:arm64": "pnpm --filter typorea build:linux:arm64",
+    "perf:inspect": "pnpm --filter typorea perf:inspect",
+    "perf:inspect-brk": "pnpm --filter typorea perf:inspect-brk",
+    "test": "pnpm --filter typorea test",
+    "test:unit": "pnpm --filter typorea test:unit",
+    "test:e2e": "pnpm --filter typorea test:e2e",
+    "typecheck": "pnpm --filter typorea typecheck",
+    "typecheck:watch": "pnpm --filter typorea typecheck:watch",
+    "check": "pnpm lint && pnpm typecheck",
+    "gen-third-party": "tsx scripts/generateThirdPartyLicense.ts",
+    "validate-licenses": "tsx scripts/validateLicenses.ts",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "packages/desktop/src/**/*.{ts,vue}": [
+      "eslint --fix"
+    ],
+    "packages/desktop/test/**/*.ts": [
+      "eslint --fix"
+    ],
+    "*.{json,md,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@babel/eslint-parser": "^8.0.7",
+    "@eslint/js": "^10.0.1",
+    "electron": "~45.0.0",
+    "eslint": "^10.13.0",
+    "eslint-plugin-html": "^8.2.1",
+    "eslint-plugin-i18n-json": "^4.0.1",
+    "eslint-plugin-jsonc": "^3.4.2",
+    "eslint-plugin-vue": "^10.12.0",
+    "husky": "^9.1.7",
+    "license-checker": "^25.0.1",
+    "lint-staged": "^17.6.0",
+    "neostandard": "^0.14.1",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vue-eslint-parser": "^10.4.1"
+  }
+}
