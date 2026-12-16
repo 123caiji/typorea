@@ -295,6 +295,11 @@
       "permission": "Öğe taşınamadı. Klasör izinlerini ve öğenin başka bir uygulama tarafından kullanılıp kullanılmadığını kontrol edin.",
       "openElsewhere": "Taşımadan önce bu dosyayı ve bu klasördeki tüm belgeleri diğer MarkText pencerelerinde kapatın.",
       "destinationOpen": "Hedef yolda zaten açık bir belge var. Belgeyi kapatıp yeniden deneyin."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

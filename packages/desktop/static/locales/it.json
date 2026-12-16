@@ -295,6 +295,11 @@
       "permission": "L’elemento non può essere spostato. Controllare i permessi della cartella o se è in uso da parte di un’altra applicazione.",
       "openElsewhere": "Prima di effettuare lo spostamento chiudere, in altre finestre MarkText, questo file e qualsiasi documento all’interno di questa cartella.",
       "destinationOpen": "Nel percorso (path) di destinazione è già aperto un documento. Chiuderlo prima di riprovare."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

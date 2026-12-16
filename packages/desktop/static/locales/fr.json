@@ -295,6 +295,11 @@
       "permission": "Impossible de déplacer l’élément. Vérifiez les autorisations du dossier et si une autre application l’utilise.",
       "openElsewhere": "Avant de le déplacer, fermez ce fichier et tous les documents de ce dossier ouverts dans d’autres fenêtres MarkText.",
       "destinationOpen": "Un document est déjà ouvert à l’emplacement de destination. Fermez-le avant de réessayer."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

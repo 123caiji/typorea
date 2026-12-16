@@ -295,6 +295,11 @@
       "permission": "Não foi possível mover o item. Verifique as permissões da pasta e se outro aplicativo o está usando.",
       "openElsewhere": "Antes de movê-lo, feche este arquivo e todos os documentos desta pasta em outras janelas do MarkText.",
       "destinationOpen": "Já há um documento aberto no caminho de destino. Feche-o antes de tentar novamente."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

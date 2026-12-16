@@ -295,6 +295,11 @@
       "permission": "無法移動項目。請檢查資料夾權限，或確認是否有其他應用程式正在使用。",
       "openElsewhere": "移動前，請先在其他 MarkText 視窗中關閉此檔案以及此資料夾內的文件。",
       "destinationOpen": "目的地路徑已有開啟的文件，請先關閉後再試一次。"
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

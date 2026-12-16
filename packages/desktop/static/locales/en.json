@@ -112,7 +112,7 @@
       "sourceCodeMode": "Source Code Mode",
       "typewriterMode": "Typewriter Mode",
       "focusMode": "Focus Mode",
-      "toggleTableOfContents": "Show Table of Contents",
+      "toggleTableOfContents": "Show Outline",
       "reloadImages": "Reload Images",
       "showDeveloperTools": "Show Developer Tools",
       "reloadWindow": "Reload Window",
@@ -268,11 +268,11 @@
       "sessionSaveFailed": "Unable to save session"
     },
     "toc": {
-      "expand": "Expand table of contents",
-      "collapse": "Collapse table of contents",
+      "expand": "Expand outline",
+      "collapse": "Collapse outline",
       "empty": "No headings",
-      "resize": "Resize table of contents",
-      "title": "Table Of Contents",
+      "resize": "Resize outline",
+      "title": "Outline",
       "expandAll": "Expand all",
       "collapseAll": "Collapse all"
     },
@@ -295,6 +295,11 @@
       "permission": "The item could not be moved. Check folder permissions and whether another application is using it.",
       "openElsewhere": "Close this file and any documents inside this folder in other MarkText windows before moving it.",
       "destinationOpen": "A document is already open at the destination path. Close it before trying again."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {
@@ -906,7 +911,7 @@
       "toggleSidebar": "Toggle Sidebar",
       "outlineCollapseAll": "Outline: Collapse All",
       "outlineExpandAll": "Outline: Expand All",
-      "toggleToc": "Toggle Table of Contents",
+      "toggleToc": "Toggle Outline",
       "toggleTabbar": "Toggle Tab Bar",
       "toggleDevTools": "Toggle Developer Tools",
       "devReload": "Developer Reload",

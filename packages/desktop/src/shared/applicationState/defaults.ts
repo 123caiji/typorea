@@ -13,7 +13,7 @@ export const createDefaultLayout = (
     preferredWidthPx: 280,
     openedFiles: { expanded: true, preferredHeightPx: 112 }
   },
-  outline: { visible: true, position: preferences.tocPosition, preferredWidthPx: 220 },
+  outline: { visible: false, position: preferences.tocPosition, preferredWidthPx: 220 },
   tabBar: { visible: false },
   modes: { sourceCode: preferences.sourceCodeModeEnabled, focus: false, typewriter: false }
 })

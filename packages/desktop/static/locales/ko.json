@@ -295,6 +295,11 @@
       "permission": "항목을 이동하지 못했습니다. 폴더 권한과 다른 애플리케이션이 사용 중인지 확인하세요.",
       "openElsewhere": "이동하기 전에 다른 MarkText 창에서 이 파일과 이 폴더 안의 문서를 모두 닫으세요.",
       "destinationOpen": "대상 경로에 이미 열려 있는 문서가 있습니다. 문서를 닫은 후 다시 시도하세요."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

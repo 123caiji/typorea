@@ -33,6 +33,7 @@ it('mounts restored outline placement and applies collapse and keyboard resizing
   const layout = createDefaultLayout()
   layout.outline = { visible: true, position: 'right', preferredWidthPx: 390 }
   store.INITIALIZE_WINDOW_LAYOUT(layout)
+  store.SET_SIDE_BAR_VIEW('toc')
   const root = document.createElement('div')
   document.body.append(root)
   app = createApp(Outline)

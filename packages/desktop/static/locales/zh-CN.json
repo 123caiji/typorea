@@ -112,7 +112,7 @@
       "sourceCodeMode": "源码模式",
       "typewriterMode": "打字机模式",
       "focusMode": "专注模式",
-      "toggleTableOfContents": "显示目录",
+      "toggleTableOfContents": "显示大纲",
       "reloadImages": "重新加载图片",
       "showDeveloperTools": "显示开发者工具",
       "reloadWindow": "重新加载窗口",
@@ -268,11 +268,11 @@
       "resizeOpenedFiles": "调整已打开文件列表的大小"
     },
     "toc": {
-      "expand": "展开目录",
-      "collapse": "收起目录",
+      "expand": "展开大纲",
+      "collapse": "收起大纲",
       "empty": "暂无标题",
-      "resize": "调整目录宽度",
-      "title": "目录",
+      "resize": "调整大纲宽度",
+      "title": "大纲",
       "expandAll": "全部展开",
       "collapseAll": "全部折叠"
     },
@@ -295,6 +295,11 @@
       "permission": "无法移动，请检查目录权限或是否有其他应用正在占用。",
       "openElsewhere": "移动前，请先在其他 MarkText 窗口关闭此文件或此文件夹中的文档。",
       "destinationOpen": "目标路径已有打开的文档，请先关闭后重试。"
+    },
+    "tabs": {
+      "label": "侧栏视图",
+      "files": "文件",
+      "outline": "大纲"
     }
   },
   "titleBar": {
@@ -906,7 +911,7 @@
       "toggleSidebar": "切换侧边栏",
       "outlineCollapseAll": "大纲：全部折叠",
       "outlineExpandAll": "大纲：全部展开",
-      "toggleToc": "切换目录",
+      "toggleToc": "切换大纲",
       "toggleTabbar": "切换标签栏",
       "toggleDevTools": "切换开发者工具",
       "actualSize": "实际大小",

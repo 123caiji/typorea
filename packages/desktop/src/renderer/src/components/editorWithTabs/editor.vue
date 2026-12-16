@@ -1277,15 +1277,17 @@ const scrollToCursor = (duration = 300) => {
 const scrollToCords = (y: number) => {
   const container = getScrollContainer()
   if (!container) return
+  const editorId = container.firstElementChild as HTMLElement | null
+  if (editorId && editorId.style.paddingBottom) {
+    // Drop padding left over from the previous document before measuring this one.
+    resizeObserverForEditor.unobserve(editorId)
+    editorId.style.paddingBottom = ''
+  }
   // Temporarily pad partially rendered documents so saved scroll offsets are not clamped.
-
   const maxScrollHeight = container.scrollHeight - container.clientHeight
-  if (y > maxScrollHeight) {
-    const editorId = container.firstElementChild as HTMLElement | null
-    if (editorId) {
-      editorId.style.paddingBottom = `${y - maxScrollHeight + 100}px` // 100px is the default editor padding
-      resizeObserverForEditor.observe(editorId)
-    }
+  if (y > maxScrollHeight && editorId) {
+    editorId.style.paddingBottom = `${y - maxScrollHeight + 64}px` // 64px matches the default editor bottom padding
+    resizeObserverForEditor.observe(editorId)
   }
   requestAnimationFrame(() => {
     if (!container) return
@@ -1773,18 +1775,46 @@ const handleScreenShot = (filePath?: unknown) => {
   }
 }
 
+let paddingResetTimer: ReturnType<typeof setTimeout> | null = null
+
 const handleResetPaddingBottom = () => {
   const container = getScrollContainer()
   if (!container) return
   const firstChild = container.firstElementChild as HTMLElement | null
   if (!firstChild) return
-  const newScrollableHeightWithoutPadding =
-    container.scrollHeight - container.clientHeight - parseFloat(firstChild.style.paddingBottom)
-
-  if (currentFile.value && newScrollableHeightWithoutPadding > currentFile.value.scrollTop) {
-    container.style.paddingBottom = ''
+  const inlinePadding = parseFloat(firstChild.style.paddingBottom || '0')
+  if (!inlinePadding) {
     resizeObserverForEditor.unobserve(firstChild)
+    return
   }
+  const newScrollableHeightWithoutPadding = Math.max(
+    0,
+    container.scrollHeight - container.clientHeight - inlinePadding
+  )
+
+  if (currentFile.value && newScrollableHeightWithoutPadding >= currentFile.value.scrollTop) {
+    firstChild.style.paddingBottom = ''
+    resizeObserverForEditor.unobserve(firstChild)
+    return
+  }
+
+  // Large documents can still be growing. If the offset is still past the real end after
+  // resizing settles (e.g. it was saved under the old full-viewport bottom padding),
+  // remove the buffer and clamp to the actual end instead of leaving a blank screen.
+  if (paddingResetTimer) clearTimeout(paddingResetTimer)
+  paddingResetTimer = setTimeout(() => {
+    paddingResetTimer = null
+    const containerNow = getScrollContainer()
+    const first = containerNow?.firstElementChild as HTMLElement | null
+    if (!containerNow || !first || !first.style.paddingBottom) return
+    const padNow = parseFloat(first.style.paddingBottom || '0')
+    const naturalMax = Math.max(0, containerNow.scrollHeight - containerNow.clientHeight - padNow)
+    first.style.paddingBottom = ''
+    resizeObserverForEditor.unobserve(first)
+    const clamped = Math.max(0, Math.min(containerNow.scrollTop, naturalMax))
+    if (Math.abs(containerNow.scrollTop - clamped) > 1) containerNow.scrollTop = clamped
+    if (currentFile.value) editorStore.updateScrollPosition(currentFile.value.id, clamped)
+  }, 400)
 }
 
 const handleLanguageChanged = (newLocale?: unknown) => {
@@ -2156,6 +2186,10 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  if (paddingResetTimer) {
+    clearTimeout(paddingResetTimer)
+    paddingResetTimer = null
+  }
   releaseViewState?.()
   registerDocumentView(null)
   document.removeEventListener('selectionchange', readingSelectionChanged)
@@ -2277,7 +2311,7 @@ onBeforeUnmount(() => {
 
 .editor-component .mu-container {
   padding-top: 20px;
-  padding-bottom: 100vh;
+  padding-bottom: 64px;
 }
 
 .typewriter .editor-component {

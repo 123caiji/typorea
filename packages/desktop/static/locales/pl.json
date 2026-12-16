@@ -295,6 +295,11 @@
       "permission": "Nie udało się przenieść elementu. Sprawdź uprawnienia folderu i czy inna aplikacja go nie używa.",
       "openElsewhere": "Przed przeniesieniem zamknij ten plik oraz wszystkie dokumenty z tego folderu otwarte w innych oknach MarkText.",
       "destinationOpen": "Dokument w ścieżce docelowej jest już otwarty. Zamknij go i spróbuj ponownie."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

@@ -10,6 +10,7 @@ interface LayoutPartial {
   showSideBar?: boolean
   showTabBar?: boolean
   sideBarWidth?: number | string
+  sideBarView?: 'files' | 'toc'
 }
 
 const defaultLayout = createDefaultLayout()
@@ -24,15 +25,18 @@ const normalizeSideBarWidth = (width: unknown): number => {
 export const useLayoutStore = defineStore('layout', () => {
   const preferencesStore = usePreferencesStore()
   let initializing = false
-  const outlineVisible = ref(defaultLayout.outline.visible)
   const outlinePosition = ref(defaultLayout.outline.position)
   const outlineWidth = ref(defaultLayout.outline.preferredWidthPx)
   const openedFilesExpanded = ref(defaultLayout.sidebar.openedFiles.expanded)
   const openedFilesHeight = ref(defaultLayout.sidebar.openedFiles.preferredHeightPx)
   let changed: (() => void) | undefined
-  const showToc = outlineVisible
   const rightColumn = ref(defaultLayout.sidebar.activeView)
   const showSideBar = ref(defaultLayout.sidebar.visible)
+  const sideBarView = ref<'files' | 'toc'>('files')
+  // Typora-style: the outline is the 「大纲」 tab of the sidebar, not a separate panel.
+  const showToc = computed(
+    () => showSideBar.value && rightColumn.value === 'files' && sideBarView.value === 'toc'
+  )
   const showTabBar = ref(defaultLayout.tabBar.visible)
   const sideBarWidth = ref(defaultLayout.sidebar.preferredWidthPx)
   const viewportWidth = ref(window.innerWidth)
@@ -58,12 +62,32 @@ export const useLayoutStore = defineStore('layout', () => {
     if (layout.showTabBar !== undefined) showTabBar.value = !!layout.showTabBar
     if (layout.sideBarWidth !== undefined)
       sideBarWidth.value = normalizeSideBarWidth(layout.sideBarWidth)
+    if (layout.sideBarView !== undefined)
+      sideBarView.value = layout.sideBarView === 'toc' ? 'toc' : 'files'
+  }
+
+  function SET_SIDE_BAR_VIEW(view: 'files' | 'toc'): void {
+    sideBarView.value = view === 'toc' ? 'toc' : 'files'
+    if (view === 'toc') {
+      rightColumn.value = 'files'
+      showSideBar.value = true
+    }
   }
 
   function TOGGLE_LAYOUT_ENTRY(entryName: 'showSideBar' | 'showTabBar' | 'showToc'): void {
-    if (entryName === 'showToc') outlineVisible.value = !outlineVisible.value
-    else if (entryName === 'showSideBar') showSideBar.value = !showSideBar.value
-    else showTabBar.value = !showTabBar.value
+    if (entryName === 'showToc') {
+      if (showToc.value) {
+        sideBarView.value = 'files'
+      } else {
+        rightColumn.value = 'files'
+        sideBarView.value = 'toc'
+        showSideBar.value = true
+      }
+    } else if (entryName === 'showSideBar') {
+      showSideBar.value = !showSideBar.value
+    } else {
+      showTabBar.value = !showTabBar.value
+    }
   }
 
   function SET_SIDE_BAR_WIDTH(
@@ -119,11 +143,13 @@ export const useLayoutStore = defineStore('layout', () => {
   function INITIALIZE_WINDOW_LAYOUT(layout: WindowLayoutState, onChange?: () => void): void {
     initializing = true
     const state = structuredClone(layout)
-    showSideBar.value = state.sidebar.visible
-    rightColumn.value = state.sidebar.activeView
+    // Older states kept a separate docked outline panel. Migrate it to the unified sidebar,
+    // opened on the default 「文件」 tab (user choice); the new default has outline.visible=false.
+    showSideBar.value = state.sidebar.visible || state.outline.visible
+    rightColumn.value = state.sidebar.activeView === 'search' ? 'search' : 'files'
+    sideBarView.value = 'files'
     sideBarWidth.value = normalizeSideBarWidth(state.sidebar.preferredWidthPx)
     showTabBar.value = state.tabBar.visible
-    outlineVisible.value = state.outline.visible
     outlinePosition.value = state.outline.position
     outlineWidth.value = state.outline.preferredWidthPx
     openedFilesExpanded.value = state.sidebar.openedFiles.expanded
@@ -174,9 +200,9 @@ export const useLayoutStore = defineStore('layout', () => {
     () => [
       rightColumn.value,
       showSideBar.value,
+      sideBarView.value,
       showTabBar.value,
       sideBarWidth.value,
-      outlineVisible.value,
       outlinePosition.value,
       outlineWidth.value,
       openedFilesExpanded.value,
@@ -210,12 +236,14 @@ export const useLayoutStore = defineStore('layout', () => {
     SET_OUTLINE_WIDTH,
     SET_OPENED_FILES,
     showToc,
+    sideBarView,
     rightColumn,
     showSideBar,
     showTabBar,
     sideBarWidth,
     effectiveSideBarWidth,
     SET_LAYOUT,
+    SET_SIDE_BAR_VIEW,
     TOGGLE_LAYOUT_ENTRY,
     SET_SIDE_BAR_WIDTH,
     LISTEN_FOR_LAYOUT,

@@ -295,6 +295,11 @@
       "permission": "項目を移動できませんでした。フォルダーのアクセス権と、他のアプリケーションが使用していないかを確認してください。",
       "openElsewhere": "移動する前に、他の MarkText ウィンドウで開いているこのファイルと、このフォルダー内のドキュメントを閉じてください。",
       "destinationOpen": "移動先のパスで既にドキュメントが開かれています。閉じてからもう一度お試しください。"
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

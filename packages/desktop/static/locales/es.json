@@ -295,6 +295,11 @@
       "permission": "No se pudo mover el elemento. Comprueba los permisos de la carpeta y si otra aplicación lo está usando.",
       "openElsewhere": "Antes de moverlo, cierra este archivo y cualquier documento de esta carpeta en otras ventanas de MarkText.",
       "destinationOpen": "Ya hay un documento abierto en la ruta de destino. Ciérralo e inténtalo de nuevo."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

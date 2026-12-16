@@ -8,7 +8,32 @@
       v-if="rightColumn === 'files'"
       class="sidebar-header"
     >
-      <span class="sidebar-title">{{ t('sideBar.icons.files') }}</span>
+      <div
+        class="sidebar-tabs"
+        role="tablist"
+        :aria-label="t('sideBar.tabs.label')"
+      >
+        <button
+          type="button"
+          role="tab"
+          class="plain-button sidebar-tab"
+          :class="{ active: sideBarView === 'files' }"
+          :aria-selected="sideBarView === 'files'"
+          @click="showFilesTab"
+        >
+          {{ t('sideBar.tabs.files') }}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="plain-button sidebar-tab"
+          :class="{ active: sideBarView === 'toc' }"
+          :aria-selected="sideBarView === 'toc'"
+          @click="showOutlineTab"
+        >
+          {{ t('sideBar.tabs.outline') }}
+        </button>
+      </div>
       <icon-tooltip :content="t('sideBar.icons.search')">
         <button
           ref="searchButton"
@@ -22,12 +47,22 @@
       </icon-tooltip>
     </div>
     <div class="sidebar-content">
-      <tree
-        v-if="rightColumn === 'files'"
-        :tabs="tabs"
-      />
+      <template v-if="rightColumn === 'files'">
+        <div
+          v-show="sideBarView === 'files'"
+          class="sidebar-pane"
+        >
+          <tree :tabs="tabs" />
+        </div>
+        <div
+          v-show="sideBarView === 'toc'"
+          class="sidebar-pane sidebar-outline"
+        >
+          <toc />
+        </div>
+      </template>
       <side-bar-search
-        v-else-if="rightColumn === 'search'"
+        v-else
         @back="returnToFiles"
       />
     </div>
@@ -69,6 +104,7 @@ import { useEditorStore } from '@/store/editor'
 import { Search, Setting, Plus } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import Tree from './tree.vue'
+import Toc from './toc.vue'
 import SideBarSearch from './search.vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import { storeToRefs } from 'pinia'
@@ -83,7 +119,7 @@ const dragBar = ref<HTMLDivElement | null>(null)
 
 const sideBarViewWidth = ref(280)
 
-const { rightColumn, showSideBar, sideBarWidth } = storeToRefs(layoutStore)
+const { rightColumn, showSideBar, sideBarWidth, sideBarView } = storeToRefs(layoutStore)
 
 const { tabs } = storeToRefs(editorStore)
 
@@ -137,6 +173,14 @@ onMounted(() => {
     }
   })
 })
+
+const showFilesTab = (): void => {
+  layoutStore.SET_SIDE_BAR_VIEW('files')
+}
+
+const showOutlineTab = (): void => {
+  layoutStore.SET_SIDE_BAR_VIEW('toc')
+}
 
 const openSearch = (): void => {
   layoutStore.SET_LAYOUT({ rightColumn: 'search' })
@@ -225,5 +269,56 @@ const returnToFiles = (restoreFocus = true): void => {
 
 .drag-bar:hover {
   border-right: 2px solid var(--iconColor);
+}
+
+.sidebar-tabs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sidebar-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 28px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sideBarTextColor);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.sidebar-tab:hover {
+  color: var(--sideBarColor);
+  background: var(--sideBarItemHoverBgColor);
+}
+
+.sidebar-tab.active {
+  color: var(--themeColor);
+  background: var(--sideBarItemHoverBgColor);
+}
+
+.sidebar-pane {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar-outline {
+  overflow: auto;
+  padding: 2px 0 8px;
+}
+
+.sidebar-outline :deep(.side-bar-toc) {
+  padding: 0 2px;
 }
 </style>

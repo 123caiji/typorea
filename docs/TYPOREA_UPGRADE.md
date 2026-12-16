@@ -243,3 +243,55 @@ pnpm --filter typorea test:unit # 单元测试
   避免 `@vscode/ripgrep` 在打包环境加载时因找不到平台二进制抛错导致 Electron 报错对话框。
 - 已构建并部署 Windows 解压版到 `D://software//ty//Typora`（旧版备份在
   `D://software//ty//Typora_旧版MarkText备份_20261216`），并保留/迁移旧用户数据与最近文档。
+
+
+---
+
+## 8. 留白修复 · 文件/大纲双标签侧栏 · .md 文件关联图标（2026-12-16 二次迭代）
+
+### 8.1 编辑器底部整屏空白修复
+- 根因：`editor.vue` 的基础样式给 `.mu-container` 设了 `padding-bottom: 100vh`（整整一屏），
+  滚到文末时正文结束于视口顶部、下方出现一整页空白。
+- 修复：
+  - `.editor-component .mu-container { padding-bottom: 64px; }`。
+  - `scrollToCords` 恢复滚动前先清掉上个文档遗留的内联 `paddingBottom`；按需临时 padding 的
+    基准确认值同步改为 64px。
+  - `handleResetPaddingBottom` 修复错误元素（原来写 `container.style.paddingBottom`，实际 padding 在
+    `container.firstElementChild` 上），并增加「稳定后钳制」：大文档尚未渲染完时保留缓冲；
+    `ResizeObserver` 停止 400ms 后仍超过真实最大滚动位置（例如旧版 100vh padding 留下的大 scrollTop），
+    则移除临时 padding 并把滚动位置 `scrollTop` 钳回真实文末，同时持久化新位置，不留空白页。
+
+### 8.2 Typora 风格单栏「文件 / 大纲」双标签
+- `store/layout.ts`：新增 `sideBarView: 'files' | 'toc'` 与 `SET_SIDE_BAR_VIEW()`；
+  `showToc` 改为计算属性（`showSideBar && rightColumn==='files' && sideBarView==='toc'`）。
+  `TOGGLE_LAYOUT_ENTRY('showToc')` 语义改为：显示 / 收起侧栏的「大纲」标签（默认切到 files），
+  菜单 `视图 → 显示大纲`（Ctrl+K）与侧栏标签保持同步勾选；`Ctrl+J` 仍是开关侧栏。
+- 默认布局：`outline.visible` 默认 `false`；旧状态若 outline 可见而 sidebar 隐藏，迁移为
+  **侧栏展开 + 文件标签**（用户选择默认视图=文件目录）。
+- `editorWithTabs/index.vue` 移除常驻 `<document-outline />`；`sideBar/index.vue` 头部改为
+  「文件 / 大纲」分段标签（各占一半宽、不换行）+ 搜索按钮；内容区按标签显示 `<tree>` 或 `<toc>`；
+  大纲面板不再独立占列，空白/重合消除。
+- 文案：`sideBar.tabs.{label,files,outline}`、`sideBar.toc.title=大纲/Outline`、
+  `menu.view.toggleTableOfContents=显示大纲/Show Outline`、`commands.view.toggleToc=切换大纲/Toggle Outline`；
+  其他 12 个语言补齐新 key（英文回退），`pnpm minify-locales` 0 mismatch。
+- 单测：`window-recovery-layout.spec.ts` 更新默认 `showToc=false` 并新增 2 条侧栏标签/迁移/切换测试；
+  `window-recovery-outline.spec.ts` 适配 `SET_SIDE_BAR_VIEW('toc')`。
+
+### 8.3 Windows `.md` 文件关联图标修复（部署机）
+- Explorer 的 `.md` 关联 ProgId 为 `MarkText.Markdown`；原 `DefaultIcon = D://software//ty//Typora//marktext.exe,0`
+  （旧 MarkText 图标被 Windows 缓存）且 `shell\open\command` 指向 marktext.exe。
+- 部署目录新增独立文件图标副本 `resources/icons/typorea-markdown.ico`（来自新 `md.ico`：白纸折角 + 渐变 T），
+  在 `HKCU\Software\Classes\MarkText.Markdown\DefaultIcon` 写入
+  `D://software//ty//Typora//resources//icons//typorea-markdown.ico,0`（新路径绕过旧缓存），
+  `shell\open\command` 改为 `"D://software//ty//Typora//Typorea.exe" "%1"`；合并视图 `HKCR` 已确认生效。
+- 仓库内 `electron-builder.yml` 的 `fileAssociations.icon: icons/md.ico` 仍使用新生成的 `md.ico`，新安装包自动正确。
+
+### 8.4 验证
+| 项目 | 结果 |
+|---|---|
+| `pnpm typecheck` | ✅ 通过 |
+| `pnpm build` | ✅ 通过（main/preload/renderer） |
+| 布局单测 | ✅ window-recovery-layout（含新增 2 条）、window-recovery-outline、window-layout-storage 全部通过（storage 单独重跑 1 passed，首跑因冷启动超过 5s 超时） |
+| 真实文档空白实测 | ✅ `.mu-container` padding-bottom=64px；scrollHeight=1468、clientHeight=706、maxScrollTop=762.4；滚到底正文末尾距编辑器底 64px（修复前 738px 空白） |
+| 侧栏双标签实测 | ✅ 侧栏宽 280px，标签「文件」「大纲」各 112px、单行不换行；默认文件视图显示已打开文件树；点大纲切换后显示目录树（目录说明…/三条链路/动手前必读），页面无 `.document-outline` 常驻面板 |
+| 文件关联实测 | ✅ `HKCR\MarkText.Markdown\DefaultIcon` = `...\typorea-markdown.ico,0`，打开命令指向 `Typorea.exe` |

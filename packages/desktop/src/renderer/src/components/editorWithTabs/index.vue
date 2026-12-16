@@ -5,7 +5,6 @@
   >
     <tabs v-show="showTabBar" />
     <div class="container">
-      <document-outline />
       <div class="document-body">
         <editor
           :markdown="markdown"
@@ -29,7 +28,6 @@
 import { useLayoutStore } from '@/store/layout'
 import { MIN_EDITOR_WIDTH } from '@/util/editorLayout'
 import { storeToRefs } from 'pinia'
-import DocumentOutline from './outline.vue'
 import Tabs from './tabs.vue'
 import Editor from './editor.vue'
 import SourceCode from './sourceCode.vue'

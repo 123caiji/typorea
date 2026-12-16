@@ -67,7 +67,7 @@ describe('window-owned layout', () => {
     preferences.SET_USER_PREFERENCE({ tocPosition: 'right' })
     expect(store.outlinePosition).toBe('right')
     expect(store.CAPTURE_WINDOW_LAYOUT().modes.sourceCode).toBe(false)
-    expect(store.showToc).toBe(true)
+    expect(store.showToc).toBe(false)
     store.SET_OUTLINE_WIDTH(900)
     expect(store.outlineWidth).toBe(600)
   })
@@ -127,6 +127,39 @@ describe('window-owned layout', () => {
     window.dispatchEvent(new Event('resize'))
   })
 })
+describe('sidebar file/outline tabs', () => {
+  it('migrates a legacy docked outline into the unified sidebar on the files tab by default', () => {
+    const layout = useLayoutStore()
+    const legacy = createDefaultLayout()
+    legacy.sidebar.visible = false
+    legacy.outline.visible = true
+    layout.INITIALIZE_WINDOW_LAYOUT(legacy)
+    expect(layout.showSideBar).toBe(true)
+    expect(layout.sideBarView).toBe('files')
+    expect(layout.showToc).toBe(false)
+
+    layout.SET_SIDE_BAR_VIEW('toc')
+    expect(layout.showToc).toBe(true)
+    expect(layout.CAPTURE_WINDOW_LAYOUT().outline.visible).toBe(true)
+
+    layout.TOGGLE_LAYOUT_ENTRY('showToc')
+    expect(layout.showToc).toBe(false)
+    expect(layout.sideBarView).toBe('files')
+    expect(layout.showSideBar).toBe(true)
+  })
+
+  it('opens the sidebar on the outline tab when toggling showToc from the files tab', () => {
+    const layout = useLayoutStore()
+    layout.INITIALIZE_WINDOW_LAYOUT(createDefaultLayout())
+    expect(layout.showSideBar).toBe(false)
+    expect(layout.showToc).toBe(false)
+    layout.TOGGLE_LAYOUT_ENTRY('showToc')
+    expect(layout.showSideBar).toBe(true)
+    expect(layout.sideBarView).toBe('toc')
+    expect(layout.showToc).toBe(true)
+  })
+})
+
 describe('window geometry in external device-independent bounds', () => {
   const displays = [{ id: 'primary', workArea: { x: 0, y: 25, width: 1440, height: 875 } }]
   it('keeps the latest observed normal frame when the native maximized frame is stale', () => {

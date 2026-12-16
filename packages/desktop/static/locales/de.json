@@ -295,6 +295,11 @@
       "permission": "Das Element konnte nicht verschoben werden. Prüfe die Ordnerberechtigungen und ob eine andere Anwendung es verwendet.",
       "openElsewhere": "Schließe vor dem Verschieben diese Datei und alle Dokumente aus diesem Ordner in anderen MarkText-Fenstern.",
       "destinationOpen": "Am Zielpfad ist bereits ein Dokument geöffnet. Schließe es und versuche es erneut."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {

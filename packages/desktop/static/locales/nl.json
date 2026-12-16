@@ -295,6 +295,11 @@
       "permission": "Het item kon niet worden verplaatst. Controleer de maprechten en of een andere toepassing het gebruikt.",
       "openElsewhere": "Sluit dit bestand en alle documenten uit deze map in andere MarkText-vensters voordat je het verplaatst.",
       "destinationOpen": "Er is al een document geopend op het doelpad. Sluit het en probeer het opnieuw."
+    },
+    "tabs": {
+      "label": "Sidebar views",
+      "files": "Files",
+      "outline": "Outline"
     }
   },
   "titleBar": {
