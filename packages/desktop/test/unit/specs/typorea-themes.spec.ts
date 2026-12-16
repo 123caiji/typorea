@@ -18,7 +18,7 @@ describe('Typorea built-in themes', () => {
 
   it('provides startup background colors for the new themes', () => {
     expect(getThemeBackgroundColor('midnight-neon')).toBe('#0b1020')
-    expect(getThemeBackgroundColor('aurora-night')).toBe('#0e1a1a')
+    expect(getThemeBackgroundColor('aurora-night')).toBe('#0c1020')
     expect(getThemeBackgroundColor('sakura-light')).toBe('#fff7fa')
   })
 

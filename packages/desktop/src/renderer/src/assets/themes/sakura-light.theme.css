@@ -84,7 +84,6 @@
   --floatHoverColor: rgba(224, 92, 141, 0.07);
   --floatBorderColor: rgba(224, 92, 141, 0.18);
   --maskColor: rgba(255, 247, 250, 0.82);
-  --editorAreaWidth: 860px;
 
   --theme-color: var(--themeColor);
   --highlight-color: var(--highlightColor);
@@ -128,20 +127,4 @@
   --em-color: var(--emColor);
   --list-marker-color: var(--listMarkerColor);
   --hr-color: var(--hrColor);
-}
-
-.editor-tabs {
-  box-shadow: none !important;
-}
-
-.tabs-container > li {
-  border-right: 1px solid #f0d3de !important;
-  background: var(--editorBgColor) !important;
-}
-
-.mu-thematic-break:not(.mu-active)::before {
-  width: 50%;
-  left: 50%;
-  border-top: 2px dashed var(--editor-color-50);
-  transform: translateX(-50%) translateY(-50%);
 }

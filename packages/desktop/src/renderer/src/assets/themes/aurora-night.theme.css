@@ -1,90 +1,90 @@
 :root {
-  --themeColor: #34d399;
-  --themeColor90: rgba(52, 211, 153, 0.9);
-  --themeColor80: rgba(52, 211, 153, 0.8);
-  --themeColor70: rgba(52, 211, 153, 0.7);
-  --themeColor60: rgba(52, 211, 153, 0.6);
-  --themeColor50: rgba(52, 211, 153, 0.5);
-  --themeColor40: rgba(52, 211, 153, 0.4);
-  --themeColor30: rgba(52, 211, 153, 0.3);
-  --themeColor20: rgba(52, 211, 153, 0.2);
-  --themeColor10: rgba(52, 211, 153, 0.1);
+  --themeColor: #a78bfa;
+  --themeColor90: rgba(167, 139, 250, 0.9);
+  --themeColor80: rgba(167, 139, 250, 0.8);
+  --themeColor70: rgba(167, 139, 250, 0.7);
+  --themeColor60: rgba(167, 139, 250, 0.6);
+  --themeColor50: rgba(167, 139, 250, 0.5);
+  --themeColor40: rgba(167, 139, 250, 0.4);
+  --themeColor30: rgba(167, 139, 250, 0.3);
+  --themeColor20: rgba(167, 139, 250, 0.2);
+  --themeColor10: rgba(167, 139, 250, 0.1);
 
-  --highlightColor: rgba(52, 211, 153, 0.3);
-  --selectionColor: rgba(52, 211, 153, 0.26);
-  --editorColor: rgba(217, 240, 234, 0.88);
-  --editorColor80: rgba(217, 240, 234, 0.92);
-  --editorColor60: rgba(217, 240, 234, 0.7);
-  --editorColor50: rgba(217, 240, 234, 0.55);
-  --editorColor40: rgba(217, 240, 234, 0.4);
-  --editorColor30: rgba(217, 240, 234, 0.3);
-  --editorColor10: rgba(217, 240, 234, 0.12);
-  --editorColor04: rgba(217, 240, 234, 0.05);
-  --editorBgColor: #0e1a1a;
-  --deleteColor: #ff7b7b;
-  --iconColor: rgba(217, 240, 234, 0.7);
-  --codeBgColor: rgba(52, 211, 153, 0.12);
-  --codeBlockBgColor: #102a2a;
-  --codeBlockColor: #d9f0ea;
-  --footnoteBgColor: rgba(217, 240, 234, 0.05);
-  --inputBgColor: rgba(217, 240, 234, 0.08);
+  --highlightColor: rgba(167, 139, 250, 0.3);
+  --selectionColor: rgba(167, 139, 250, 0.28);
+  --editorColor: rgba(234, 230, 255, 0.84);
+  --editorColor80: rgba(244, 241, 255, 0.94);
+  --editorColor60: rgba(234, 230, 255, 0.72);
+  --editorColor50: rgba(234, 230, 255, 0.56);
+  --editorColor40: rgba(234, 230, 255, 0.42);
+  --editorColor30: rgba(234, 230, 255, 0.28);
+  --editorColor10: rgba(234, 230, 255, 0.13);
+  --editorColor04: rgba(234, 230, 255, 0.06);
+  --editorBgColor: #0c1020;
+  --deleteColor: #ff6b81;
+  --iconColor: rgba(234, 230, 255, 0.64);
+  --codeBgColor: rgba(167, 139, 250, 0.12);
+  --codeBlockBgColor: #151a30;
+  --codeBlockColor: #e9e6ff;
+  --footnoteBgColor: rgba(167, 139, 250, 0.06);
+  --inputBgColor: rgba(255, 255, 255, 0.07);
   --focusColor: var(--themeColor);
 
-  --buttonFontColor: rgba(217, 240, 234, 0.85);
-  --buttonBgColor: #122c2c;
-  --buttonBorder: 1px solid rgba(52, 211, 153, 0.28);
+  --buttonFontColor: rgba(234, 230, 255, 0.84);
+  --buttonBgColor: #1a2038;
+  --buttonBorder: 1px solid rgba(255, 255, 255, 0.08);
   --buttonShadow: none;
   --buttonFontColorHover: #ffffff;
-  --buttonBgColorHover: #173a3a;
-  --buttonBorderHover: 1px solid rgba(52, 211, 153, 0.5);
+  --buttonBgColorHover: #242c4a;
+  --buttonBorderHover: 1px solid rgba(167, 139, 250, 0.4);
   --buttonFontColorActive: #ffffff;
-  --buttonBgColorActive: #1b4444;
-  --buttonBorderActive: 1px solid rgba(52, 211, 153, 0.5);
+  --buttonBgColorActive: #121829;
+  --buttonBorderActive: 1px solid rgba(167, 139, 250, 0.4);
   --buttonFocusBorder: 1px solid var(--themeColor);
 
-  --buttonPrimaryFontColor: #06231c;
+  --buttonPrimaryFontColor: #0b0e1a;
   --buttonPrimaryBgColor: var(--themeColor);
   --buttonPrimaryBorder: none;
-  --buttonPrimaryShadow: 0 0 12px 0 rgba(52, 211, 153, 0.3);
-  --buttonPrimaryFontColorHover: #06231c;
-  --buttonPrimaryBgColorHover: #5ee0b3;
+  --buttonPrimaryShadow: 0 6px 16px -8px rgba(167, 139, 250, 0.6);
+  --buttonPrimaryFontColorHover: #0b0e1a;
+  --buttonPrimaryBgColorHover: #b9a4ff;
   --buttonPrimaryBorderHover: none;
-  --buttonPrimaryFontColorActive: #06231c;
-  --buttonPrimaryBgColorActive: #2bb98a;
+  --buttonPrimaryFontColorActive: #0b0e1a;
+  --buttonPrimaryBgColorActive: #8f72f5;
   --buttonPrimaryBorderActive: none;
   --buttonPrimaryFocusBorder: none;
-  --buttonPrimaryFocusShadow: inset 0 0 0 1px rgba(6, 35, 28, 0.5), 0 0 0 1px var(--themeColor);
-  --tableBorderColor: rgba(52, 211, 153, 0.2);
+  --buttonPrimaryFocusShadow: inset 0 0 0 1px rgba(11, 14, 26, 0.4), 0 0 0 1px var(--themeColor);
+  --tableBorderColor: #28304a;
 
-  --headingColor: #d9f0ea;
-  --h1Color: #34d399;
-  --h2Color: #2dd4bf;
-  --h3Color: #60a5fa;
-  --h4Color: #c084fc;
-  --h5Color: #fbbf24;
-  --h6Color: #94a3b8;
-  --blockquoteTextColor: rgba(217, 240, 234, 0.6);
-  --blockquoteBorderColor: #34d399;
-  --hrColor: rgba(217, 240, 234, 0.15);
-  --linkColor: #34d399;
+  --headingColor: rgba(244, 241, 255, 0.95);
+  --h1Color: #f6f4ff;
+  --h2Color: #f1eeff;
+  --h3Color: #ebe6ff;
+  --h4Color: #e2dcfb;
+  --h5Color: #d4cdf2;
+  --h6Color: #a9a2c8;
+  --blockquoteTextColor: rgba(228, 224, 250, 0.62);
+  --blockquoteBorderColor: var(--themeColor);
+  --hrColor: rgba(228, 224, 250, 0.13);
+  --linkColor: #bbadff;
   --strongColor: #ffffff;
-  --emColor: #2dd4bf;
-  --listMarkerColor: #34d399;
+  --emColor: #c4b5fd;
+  --listMarkerColor: var(--themeColor);
 
-  --sideBarColor: rgba(217, 240, 234, 0.7);
+  --sideBarColor: rgba(228, 224, 250, 0.68);
   --sideBarIconColor: var(--iconColor);
-  --sideBarTitleColor: rgba(217, 240, 234, 0.95);
-  --sideBarTextColor: rgba(217, 240, 234, 0.5);
-  --sideBarBgColor: rgba(12, 28, 28, 0.95);
-  --sideBarItemHoverBgColor: rgba(52, 211, 153, 0.12);
-  --itemBgColor: rgba(52, 211, 153, 0.14);
+  --sideBarTitleColor: rgba(244, 241, 255, 0.94);
+  --sideBarTextColor: rgba(228, 224, 250, 0.46);
+  --sideBarBgColor: #080c18;
+  --sideBarItemHoverBgColor: rgba(167, 139, 250, 0.1);
+  --itemBgColor: rgba(167, 139, 250, 0.14);
 
-  --floatFontColor: rgba(217, 240, 234, 0.8);
-  --floatBgColor: #122c2c;
-  --floatHoverColor: rgba(52, 211, 153, 0.12);
-  --floatBorderColor: rgba(52, 211, 153, 0.2);
-  --maskColor: rgba(4, 12, 12, 0.7);
-  --editorAreaWidth: 860px;
+  --floatFontColor: rgba(228, 224, 250, 0.8);
+  --floatBgColor: #151a30;
+  --floatHoverColor: rgba(167, 139, 250, 0.1);
+  --floatBorderColor: rgba(255, 255, 255, 0.08);
+  --floatShadow: rgba(0, 0, 0, 0.35) 0 0 0 1px, rgba(0, 0, 0, 0.45) 0 18px 48px -12px;
+  --maskColor: rgba(5, 7, 16, 0.72);
 
   --theme-color: var(--themeColor);
   --highlight-color: var(--highlightColor);
@@ -114,7 +114,7 @@
   --float-bg-color: var(--floatBgColor);
   --float-hover-color: var(--floatHoverColor);
   --float-border-color: var(--floatBorderColor);
-  --float-shadow: rgb(0 0 0 / 45%) 0 0 0 1px, rgb(0 0 0 / 35%) 0 8px 24px;
+  --float-shadow: var(--floatShadow);
   --link-color: var(--linkColor);
   --h1-color: var(--h1Color);
   --h2-color: var(--h2Color);
@@ -128,20 +128,4 @@
   --em-color: var(--emColor);
   --list-marker-color: var(--listMarkerColor);
   --hr-color: var(--hrColor);
-}
-
-.editor-tabs {
-  box-shadow: none !important;
-}
-
-.tabs-container > li {
-  border-right: 1px solid rgba(52, 211, 153, 0.16) !important;
-  background: var(--editorBgColor) !important;
-}
-
-.mu-thematic-break:not(.mu-active)::before {
-  width: 50%;
-  left: 50%;
-  border-top: 2px dashed var(--editor-color-50);
-  transform: translateX(-50%) translateY(-50%);
 }

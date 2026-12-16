@@ -317,3 +317,37 @@ pnpm --filter typorea test:unit # 单元测试
 - 用户自定义「编辑器行宽」偏好仍通过 `setEditorWidth` 覆盖默认值。
 - 实测（1536×900 视口，侧栏展开）：`.mu-container` 宽 1160px，左距 324px、右距 52px；
   收起侧栏后内容列居中（左右各 188px 级别），不再出现原先 820px 列两侧大片空白。
+
+
+---
+
+## 10. 主题切换不再“打回原形”（2026-12-16 第四次迭代）
+
+### 10.1 根因
+切到 `aurora-night` 后看起来像旧版 MarkText，原因有三：
+1. `aurora-night`（以及 `midnight-neon`/`sakura-light`）是早期按旧设计做的配色，emphasis 色是绿色 `#34d399/#2dd4bf`、深青底 `#0e1a1a`。
+2. **全部内置主题文件**（35 个 `.theme.css`）在 `:root` 变量块后还带着旧版 MarkText 的结构性覆盖：
+   - `--editorAreaWidth: 750px`（3 个新主题 860px）——一切主题就把加宽后的 1160px 编辑区缩回旧宽度；
+   - `pre.mu-code-block { border: none !important; }`——把新设计的 12px 圆角卡片边框抹掉；
+   - `.side-bar { border-right: ... !important }`、`.editor-tabs`、`figure...preview { box-shadow: ... !important }`、虚线分割线等旧装饰。
+3. 主题切换由 `addThemeStyle` 动态注入 `<style id="ag-theme">`，其后加载的 `!important` 规则会覆盖 `typorea.css`。
+
+### 10.2 修复
+- **主题文件只保留配色 token**：脚本清理 35 个 `.theme.css`，删除 `:root` 之后的全部遗留结构规则；
+  并删除所有主题中的 `--editorAreaWidth` 覆盖，统一回落到根默认 `min(1160px, 100%)`（自定义「编辑器行宽」仍可覆盖）。
+- **重做 `aurora-night`**：改为紫靛极光体系——强调 `#a78bfa`、底 `#0c1020`、侧栏 `#080c18`、代码块 `#151a30/#e9e6ff`、
+  标题近白 `#f1eeff`（不再绿色/彩虹标题）、边框 `rgba(234,230,255,.13)`；仅保留配色变量，无额外覆盖规则。
+- `common/theme.ts` 启动底色与 `typorea-themes.spec.ts` 期望同步为 `#0c1020`。
+
+### 10.3 验证
+| 主题 | 宽度 | 代码块背景 | 边框/圆角 | 强调色 |
+|---|---|---|---|---|
+| aurora-night | 1160px | rgb(21,26,48) | 1px solid / 12px | #a78bfa |
+| dracula | 1160px | rgb(68,71,90) | 1px solid / 12px | #bd93f9 |
+| nord | 1160px | rgb(59,66,82) | 1px solid / 12px | #81a1c1 |
+| light | 1160px | rgb(242,245,252) | 1px solid / 12px | #5b6cff |
+
+- 单测：`typorea-themes`、`empty-state-button-contrast`、`icon-button-a11y`、`editor-theme-style` 共 4 文件 / 29 用例全部通过。
+- 真实文档实测（1536×900，部署版）：aurora-night 下 H2 近白、引用竖条/链接为紫色、代码块保持圆角卡片；
+  `dracula / nord / light / aurora-night` 切换宽度全部 1160px。
+- 已更新部署 `D://software//ty//Typora`。

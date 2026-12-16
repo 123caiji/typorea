@@ -48,7 +48,7 @@ const themeBackgroundColors: ReadonlyMap<string, string> = new Map([
   ['catppuccin-mocha', '#1e1e2e'],
   ['cyberdream', '#16181a'],
   ['midnight-neon', '#0b1020'],
-  ['aurora-night', '#0e1a1a'],
+  ['aurora-night', '#0c1020'],
   ['sakura-light', '#fff7fa'],
   ['dark', '#0f1420'],
   ['dracula', '#282a36'],
