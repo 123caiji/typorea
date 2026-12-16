@@ -54,7 +54,8 @@
       "screenshot": "스크린샷",
       "lineEnding": "줄 끝",
       "lineEndingCrlf": "CRLF(Windows)",
-      "lineEndingLf": "LF(Linux/Mac)"
+      "lineEndingLf": "LF(Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "단락",
@@ -103,17 +104,6 @@
       "about": "정보",
       "checkUpdates": "업데이트 확인"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "MarkText 정보",
-      "checkUpdates": "업데이트 확인...",
-      "preferences": "환경설정",
-      "services": "서비스",
-      "hide": "MarkText 숨기기",
-      "hideOthers": "다른 앱 숨기기",
-      "showAll": "모두 보기",
-      "quit": "MarkText 종료"
-    },
     "view": {
       "view": "보기",
       "toggleSidebar": "사이드바 토글",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "목차 표시",
       "reloadImages": "이미지 새로고침",
       "showDeveloperTools": "개발자 도구 보기",
-      "reloadWindow": "창 새로고침"
+      "reloadWindow": "창 새로고침",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "서식",
@@ -140,7 +131,8 @@
       "inlineCode": "인라인 코드",
       "inlineMath": "인라인 수식",
       "hyperlink": "하이퍼링크",
-      "clearFormat": "서식 지우기"
+      "clearFormat": "서식 지우기",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "&테마",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night 라이트",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "율리시스 라이트"
+      "ulyssesLight": "율리시스 라이트",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "Typorea 정보",
+      "checkUpdates": "업데이트 확인...",
+      "preferences": "환경설정",
+      "services": "서비스",
+      "hide": "Typorea 숨기기",
+      "hideOthers": "다른 앱 숨기기",
+      "showAll": "모두 보기",
+      "quit": "Typorea 종료"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "경로 복사",
       "showInFolder": "폴더에서 보기",
       "showInSideBar": "사이드바에서 보기"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "검색",
@@ -716,7 +723,18 @@
         "light": "밝게",
         "dark": "어둡게"
       },
-      "noResults": "일치하는 테마가 없습니다."
+      "noResults": "일치하는 테마가 없습니다.",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "키 바인딩",
@@ -826,7 +844,8 @@
       "findPrevious": "이전 찾기",
       "replace": "바꾸기",
       "findInFolder": "폴더에서 찾기",
-      "screenshot": "스크린샷"
+      "screenshot": "스크린샷",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "제목 1",
@@ -894,7 +913,8 @@
       "reloadImages": "이미지 새로고침",
       "textDirection": "텍스트 방향",
       "actualSize": "실제 크기",
-      "devToggleDeveloperTools": "개발자 도구 전환"
+      "devToggleDeveloperTools": "개발자 도구 전환",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "앞으로 순환",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "언어 전환"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "이미지 보기",
     "copyLink": "링크 주소 복사",
     "resumed": "편집 모드가 켜졌습니다. 자동 저장이 재개되었습니다."
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }

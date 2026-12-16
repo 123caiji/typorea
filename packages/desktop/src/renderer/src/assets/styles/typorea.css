@@ -1,0 +1,206 @@
+/**
+ * Typorea design polish
+ * Layered on top of the active theme variables. Improves typography, code
+ * blocks, callouts, sidebars and outline rows without touching document data.
+ */
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------------------------------------------ */
+/* Editor content                                                     */
+/* ------------------------------------------------------------------ */
+
+.mu-container {
+  letter-spacing: 0.008em;
+}
+
+.mu-container h1,
+.mu-container h2,
+.mu-container h3,
+.mu-container h4,
+.mu-container h5,
+.mu-container h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.mu-container h1 {
+  margin: 1.05em 0 0.55em;
+  font-size: 1.95em;
+}
+
+.mu-container h2 {
+  margin: 1.45em 0 0.55em;
+  padding-bottom: 0.3em;
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--editor-color-10);
+}
+
+.mu-container h3 {
+  margin: 1.25em 0 0.45em;
+  font-size: 1.25em;
+}
+
+.mu-container h4 {
+  margin: 1.1em 0 0.4em;
+  font-size: 1.1em;
+}
+
+.mu-container h5 {
+  margin: 1em 0 0.35em;
+  font-size: 1em;
+}
+
+.mu-container h6 {
+  margin: 0.9em 0 0.35em;
+  font-size: 0.9em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mu-container a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Inline code pill */
+code.mu-inline-rule {
+  padding: 0.18em 0.45em;
+  border-radius: 6px;
+  font-size: 0.86em;
+  color: var(--editor-color);
+  background-color: var(--code-block-bg-color);
+}
+
+/* Code / math / diagram cards */
+.mu-code-block,
+.mu-math-container,
+.mu-html-container,
+.mu-diagram-container {
+  padding: 1.05em 1.25em;
+  border: 1px solid var(--editor-color-10);
+  border-radius: 12px;
+  background: var(--code-block-bg-color);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 12px 32px -26px rgba(15, 23, 42, 0.38);
+}
+
+.mu-code-block .mu-code {
+  line-height: 1.7;
+  tab-size: 4;
+}
+
+.mu-code-block .mu-language-input {
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+/* Blockquote card */
+.mu-container blockquote {
+  padding: 0.35em 1.1em 0.35em 1.15em;
+  border-radius: 0 10px 10px 0;
+  background: var(--editor-color-04);
+}
+
+.mu-container blockquote::before {
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+}
+
+/* Tables */
+.mu-container table th {
+  font-weight: 600;
+  background: var(--editor-color-04);
+}
+
+/* Images */
+.mu-inline-image .mu-image-container img {
+  border-radius: 10px;
+}
+
+/* Diagram previews look like framed cards */
+figure.mu-diagram-block .mu-diagram-preview {
+  padding: 10px 6px;
+}
+
+figure.mu-diagram-block .mu-diagram-preview > svg {
+  font-family: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* App chrome                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Sidebar */
+#app .side-bar {
+  border-right: none;
+  background: var(--sideBarBgColor);
+  box-shadow: inset -1px 0 0 var(--itemBgColor);
+}
+
+#app .sidebar-header,
+#app .sidebar-footer {
+  padding: 8px 12px;
+}
+
+#app .sidebar-title {
+  color: var(--sideBarTitleColor);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+#app .sidebar-header button,
+#app .sidebar-footer button {
+  border-radius: 8px;
+}
+
+/* Outline panel */
+#app .outline-title {
+  left: 54px;
+  color: var(--sideBarTitleColor);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+#app .outline-toggle {
+  margin: 16px 8px 8px;
+  border-radius: 8px;
+}
+
+#app .document-outline.is-expanded {
+  border-right-color: var(--itemBgColor);
+}
+
+#app .document-outline.is-expanded .outline-body {
+  padding: 46px 6px 12px;
+  background: var(--sideBarBgColor);
+}
+
+/* Slim rounded scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--editorColor20);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--editorColor40);
+  background-clip: padding-box;
+}

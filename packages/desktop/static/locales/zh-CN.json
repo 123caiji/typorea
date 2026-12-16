@@ -104,17 +104,6 @@
       "about": "关于",
       "checkUpdates": "检查更新"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "关于 MarkText",
-      "checkUpdates": "检查更新…",
-      "preferences": "偏好设置",
-      "services": "服务",
-      "hide": "隐藏 MarkText",
-      "hideOthers": "隐藏其他",
-      "showAll": "显示全部",
-      "quit": "退出 MarkText"
-    },
     "view": {
       "view": "视图",
       "toggleSidebar": "切换侧边栏",
@@ -187,6 +176,17 @@
       "midnightNeon": "Midnight Neon",
       "auroraNight": "Aurora Night",
       "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "关于 Typorea",
+      "checkUpdates": "检查更新…",
+      "preferences": "偏好设置",
+      "services": "服务",
+      "hide": "隐藏 Typorea",
+      "hideOthers": "隐藏其他",
+      "showAll": "显示全部",
+      "quit": "退出 Typorea"
     }
   },
   "contextMenu": {

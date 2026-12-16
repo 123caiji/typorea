@@ -16,7 +16,7 @@ describe('theme launch background colour (#3957)', () => {
     expect(getThemeBackgroundColor('dracula')).toBe('#282a36')
     expect(getThemeBackgroundColor('nord')).toBe('#2e3440')
     expect(getThemeBackgroundColor('tokyo-night')).toBe('#1a1b26')
-    expect(getThemeBackgroundColor('dark')).toBe('#282828')
+    expect(getThemeBackgroundColor('dark')).toBe('#0f1420')
     expect(getThemeBackgroundColor('one-dark')).toBe('#282c34')
   })
 
@@ -25,9 +25,9 @@ describe('theme launch background colour (#3957)', () => {
     expect(getThemeBackgroundColor('tokyo-night-light')).toBe('#d5d6db')
   })
 
-  it('falls back to white for the default light theme and unknown themes', () => {
+  it('falls back to the default light surface for the light theme and unknown themes', () => {
     for (const theme of ['light', undefined, 'no-such-theme']) {
-      expect(getThemeBackgroundColor(theme as string | undefined)).toBe('#ffffff')
+      expect(getThemeBackgroundColor(theme as string | undefined)).toBe('#fbfcff')
     }
   })
 })

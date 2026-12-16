@@ -54,7 +54,8 @@
       "screenshot": "Screenshot",
       "lineEnding": "Zeilenendezeichen",
       "lineEndingCrlf": "CRLF (Windows)",
-      "lineEndingLf": "LF (Linux/Mac)"
+      "lineEndingLf": "LF (Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "Absatz",
@@ -103,17 +104,6 @@
       "about": "Über",
       "checkUpdates": "Updates prüfen"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "Über MarkText",
-      "checkUpdates": "Nach Updates suchen...",
-      "preferences": "Einstellungen",
-      "services": "Dienste",
-      "hide": "MarkText ausblenden",
-      "hideOthers": "Andere ausblenden",
-      "showAll": "Alle anzeigen",
-      "quit": "MarkText beenden"
-    },
     "view": {
       "view": "Ansicht",
       "toggleSidebar": "Seitenleiste umschalten",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "Inhaltsverzeichnis anzeigen",
       "reloadImages": "Bilder neu laden",
       "showDeveloperTools": "Entwicklertools anzeigen",
-      "reloadWindow": "Fenster neu laden"
+      "reloadWindow": "Fenster neu laden",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "Format",
@@ -140,7 +131,8 @@
       "inlineCode": "Inline-Code",
       "inlineMath": "Inline-Mathematik",
       "hyperlink": "Hyperlink",
-      "clearFormat": "Format löschen"
+      "clearFormat": "Format löschen",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "Design (&T)",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night Hell",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Hell"
+      "ulyssesLight": "Ulysses Hell",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "Über Typorea",
+      "checkUpdates": "Nach Updates suchen...",
+      "preferences": "Einstellungen",
+      "services": "Dienste",
+      "hide": "Typorea ausblenden",
+      "hideOthers": "Andere ausblenden",
+      "showAll": "Alle anzeigen",
+      "quit": "Typorea beenden"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "Pfad kopieren",
       "showInFolder": "Im Ordner anzeigen",
       "showInSideBar": "In Seitenleiste anzeigen"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "Suchen",
@@ -716,7 +723,18 @@
         "light": "Hell",
         "dark": "Dunkel"
       },
-      "noResults": "Keine passenden Themen gefunden."
+      "noResults": "Keine passenden Themen gefunden.",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "Tastenkürzel",
@@ -826,7 +844,8 @@
       "findPrevious": "Rückwärts suchen",
       "replace": "Ersetzen",
       "findInFolder": "Im Ordner suchen",
-      "screenshot": "Screenshot"
+      "screenshot": "Screenshot",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "Überschrift 1",
@@ -894,7 +913,8 @@
       "reloadImages": "Bilder neu laden",
       "textDirection": "Textrichtung",
       "actualSize": "Tatsächliche Größe",
-      "devToggleDeveloperTools": "Entwicklertools umschalten"
+      "devToggleDeveloperTools": "Entwicklertools umschalten",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "Vorwärts wechseln",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "Sprache wechseln"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "Bild anzeigen",
     "copyLink": "Linkadresse kopieren",
     "resumed": "Der Bearbeitungsmodus ist aktiviert. Das automatische Speichern wurde fortgesetzt."
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }

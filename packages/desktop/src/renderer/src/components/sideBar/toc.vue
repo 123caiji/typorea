@@ -380,4 +380,36 @@ const handleClick = (data: { slug?: unknown }): void => {
   /* Keeps a raised superscript from growing the row. */
   line-height: 0;
 }
+
+/* Typorea: modern outline rows */
+.side-bar-toc .el-tree-node {
+  margin-top: 2px;
+}
+
+.side-bar-toc .el-tree-node__content {
+  height: 32px;
+  margin: 0 6px;
+  padding-right: 10px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.side-bar-toc .el-tree-node__label {
+  font-size: 13px;
+  line-height: 32px;
+}
+
+.side-bar-toc .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: var(--sideBarItemHoverBgColor);
+  color: var(--themeColor);
+  font-weight: 600;
+}
+
+.side-bar-toc .el-tree-node__content:hover {
+  background: var(--sideBarItemHoverBgColor);
+}
+
+.side-bar-toc .el-tree-node__expand-icon {
+  font-size: 12px;
+}
 </style>

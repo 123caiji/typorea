@@ -50,7 +50,7 @@ const themeBackgroundColors: ReadonlyMap<string, string> = new Map([
   ['midnight-neon', '#0b1020'],
   ['aurora-night', '#0e1a1a'],
   ['sakura-light', '#fff7fa'],
-  ['dark', '#282828'],
+  ['dark', '#0f1420'],
   ['dracula', '#282a36'],
   ['everforest-dark', '#2d353b'],
   ['everforest-light', '#fdf6e3'],
@@ -78,8 +78,8 @@ const themeBackgroundColors: ReadonlyMap<string, string> = new Map([
   ['ulysses', '#f3f3f3']
 ])
 
-const DARK_FALLBACK_BACKGROUND = '#282828'
-const LIGHT_FALLBACK_BACKGROUND = '#ffffff'
+const DARK_FALLBACK_BACKGROUND = '#0f1420'
+const LIGHT_FALLBACK_BACKGROUND = '#fbfcff'
 
 /**
  * Background colour to paint a freshly-created window before the renderer

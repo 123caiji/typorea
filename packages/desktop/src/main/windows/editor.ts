@@ -6,7 +6,7 @@ import { isChildOfDirectory } from 'common/filesystem/paths'
 import BaseWindow, { WindowLifecycle, WindowType } from './base'
 import type Accessor from '../app/accessor'
 import { zoomIn, zoomOut } from './utils'
-import { TITLE_BAR_HEIGHT, editorWinOptions, isLinux, isOsx } from '../config'
+import { TITLE_BAR_HEIGHT, editorWinOptions, isOsx } from '../config'
 import { showEditorContextMenu } from '../contextMenu/editor'
 import { switchLanguage } from '../spellchecker'
 import type { TabOptions } from '@shared/types/files'
@@ -67,7 +67,10 @@ class EditorWindow extends BaseWindow {
       options,
       { show: false }
     )
-    if (isLinux) winOptions.icon = path.join(process.cwd(), 'static', 'logo-96px.png')
+    if (!isOsx) {
+      const staticDir = (global as unknown as { __static: string }).__static
+      winOptions.icon = path.join(staticDir, process.platform === 'win32' ? 'icon.ico' : 'logo-96px.png')
+    }
     const { titleBarStyle, theme, spellcheckerEnabled, spellcheckerLanguage, sourceCodeModeEnabled } = preferences.getAll()
 
     if (!isOsx) {

@@ -54,7 +54,8 @@
       "screenshot": "Ekran Görüntüsü",
       "lineEnding": "Satır Sonu",
       "lineEndingCrlf": "CRLF(Windows)",
-      "lineEndingLf": "LF(Linux/Mac)"
+      "lineEndingLf": "LF(Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "Paragraf",
@@ -103,17 +104,6 @@
       "about": "Hakkında",
       "checkUpdates": "Güncellemeleri Denetle"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "MarkText Hakkında",
-      "checkUpdates": "Güncellemeleri Denetle...",
-      "preferences": "Tercihler",
-      "services": "Hizmetler",
-      "hide": "MarkText'i Gizle",
-      "hideOthers": "Diğerlerini Gizle",
-      "showAll": "Tümünü Göster",
-      "quit": "MarkText'ten Çık"
-    },
     "view": {
       "view": "Görünüm",
       "toggleSidebar": "Kenar Çubuğunu Aç/Kapat",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "İçindekileri göster",
       "reloadImages": "Görselleri Yeniden Yükle",
       "showDeveloperTools": "Geliştirici Araçlarını Göster",
-      "reloadWindow": "Pencereyi Yeniden Yükle"
+      "reloadWindow": "Pencereyi Yeniden Yükle",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "Biçim",
@@ -140,7 +131,8 @@
       "inlineCode": "Satır İçi Kod",
       "inlineMath": "Satır İçi Matematik",
       "hyperlink": "Köprü",
-      "clearFormat": "Biçimlendirmeyi Temizle"
+      "clearFormat": "Biçimlendirmeyi Temizle",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "&Tema",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night Light",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "ulyssesLight": "Ulysses Light",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "Typorea Hakkında",
+      "checkUpdates": "Güncellemeleri Denetle...",
+      "preferences": "Tercihler",
+      "services": "Hizmetler",
+      "hide": "Typorea'i Gizle",
+      "hideOthers": "Diğerlerini Gizle",
+      "showAll": "Tümünü Göster",
+      "quit": "Typorea'ten Çık"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "Yolu kopyala",
       "showInFolder": "Klasörde göster",
       "showInSideBar": "Kenar çubuğunda göster"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "Ara",
@@ -716,7 +723,18 @@
         "light": "Açık",
         "dark": "Koyu"
       },
-      "noResults": "Eşleşen tema bulunamadı."
+      "noResults": "Eşleşen tema bulunamadı.",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "Kısayol Tuşları",
@@ -826,7 +844,8 @@
       "findPrevious": "Öncekini Bul",
       "replace": "Değiştir",
       "findInFolder": "Klasörde Bul",
-      "screenshot": "Ekran Görüntüsü"
+      "screenshot": "Ekran Görüntüsü",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "Başlık 1",
@@ -894,7 +913,8 @@
       "reloadImages": "Görselleri Yeniden Yükle",
       "textDirection": "Metin Yönü",
       "actualSize": "Gerçek Boyut",
-      "devToggleDeveloperTools": "Geliştirici Araçlarını Aç/Kapat"
+      "devToggleDeveloperTools": "Geliştirici Araçlarını Aç/Kapat",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "İleri Geç",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "Dili Değiştir"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "Görseli Görüntüle",
     "copyLink": "Bağlantı Adresini Kopyala",
     "resumed": "Düzenleme Modu açık. Otomatik kaydetme devam ediyor."
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }

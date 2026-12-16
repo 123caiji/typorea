@@ -104,17 +104,6 @@
       "about": "About",
       "checkUpdates": "Check for Updates"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "About MarkText",
-      "checkUpdates": "Check for Updates...",
-      "preferences": "Preferences",
-      "services": "Services",
-      "hide": "Hide MarkText",
-      "hideOthers": "Hide Others",
-      "showAll": "Show All",
-      "quit": "Quit MarkText"
-    },
     "view": {
       "view": "View",
       "toggleSidebar": "Toggle Sidebar",
@@ -187,6 +176,17 @@
       "midnightNeon": "Midnight Neon",
       "auroraNight": "Aurora Night",
       "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "About Typorea",
+      "checkUpdates": "Check for Updates...",
+      "preferences": "Preferences",
+      "services": "Services",
+      "hide": "Hide Typorea",
+      "hideOthers": "Hide Others",
+      "showAll": "Show All",
+      "quit": "Quit Typorea"
     }
   },
   "contextMenu": {

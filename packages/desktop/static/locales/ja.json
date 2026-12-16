@@ -54,7 +54,8 @@
       "screenshot": "スクリーンショット",
       "lineEnding": "改行コード",
       "lineEndingCrlf": "CRLF (Windows)",
-      "lineEndingLf": "LF (Linux/Mac)"
+      "lineEndingLf": "LF (Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "段落",
@@ -103,17 +104,6 @@
       "about": "バージョン情報",
       "checkUpdates": "更新の確認"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "MarkText について",
-      "checkUpdates": "更新の確認...",
-      "preferences": "環境設定",
-      "services": "サービス",
-      "hide": "MarkText を隠す",
-      "hideOthers": "他を隠す",
-      "showAll": "すべて表示",
-      "quit": "MarkText を終了"
-    },
     "view": {
       "view": "表示",
       "toggleSidebar": "サイドバーの切り替え",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "目次を表示",
       "reloadImages": "画像の再読み込み",
       "showDeveloperTools": "開発者ツールの表示",
-      "reloadWindow": "ウィンドウの再読み込み"
+      "reloadWindow": "ウィンドウの再読み込み",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "フォーマット",
@@ -140,7 +131,8 @@
       "inlineCode": "インラインコード",
       "inlineMath": "インライン数式",
       "hyperlink": "ハイパーリンク",
-      "clearFormat": "書式をクリア"
+      "clearFormat": "書式をクリア",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "テーマ (&T)",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night ライト",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses ライト"
+      "ulyssesLight": "Ulysses ライト",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "Typorea について",
+      "checkUpdates": "更新の確認...",
+      "preferences": "環境設定",
+      "services": "サービス",
+      "hide": "Typorea を隠す",
+      "hideOthers": "他を隠す",
+      "showAll": "すべて表示",
+      "quit": "Typorea を終了"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "パスのコピー",
       "showInFolder": "フォルダーの表示",
       "showInSideBar": "サイドバーに表示"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "検索",
@@ -716,7 +723,18 @@
         "light": "ライト",
         "dark": "ダーク"
       },
-      "noResults": "一致するテーマがありません。"
+      "noResults": "一致するテーマがありません。",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "キーバインド",
@@ -826,7 +844,8 @@
       "findPrevious": "前を検索",
       "replace": "置換",
       "findInFolder": "フォルダー内の検索",
-      "screenshot": "スクリーンショット"
+      "screenshot": "スクリーンショット",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "見出し 1",
@@ -894,7 +913,8 @@
       "reloadImages": "画像を再読み込み",
       "textDirection": "テキスト方向",
       "actualSize": "実際のサイズ",
-      "devToggleDeveloperTools": "開発者ツールの切り替え"
+      "devToggleDeveloperTools": "開発者ツールの切り替え",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "前方に循環",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "言語の切り替え"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "画像を表示",
     "copyLink": "リンクのアドレスをコピー",
     "resumed": "編集モードになりました。自動保存を再開しました。"
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }

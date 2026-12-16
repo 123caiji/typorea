@@ -54,7 +54,8 @@
       "screenshot": "Снимок экрана",
       "lineEnding": "Конец строки",
       "lineEndingCrlf": "CRLF (Windows)",
-      "lineEndingLf": "LF (Linux/Mac)"
+      "lineEndingLf": "LF (Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "Абзац",
@@ -103,17 +104,6 @@
       "about": "О программе",
       "checkUpdates": "Проверить обновления"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "О MarkText",
-      "checkUpdates": "Проверить обновления...",
-      "preferences": "Настройки",
-      "services": "Службы",
-      "hide": "Скрыть MarkText",
-      "hideOthers": "Скрыть остальные",
-      "showAll": "Показать все",
-      "quit": "Выйти из MarkText"
-    },
     "view": {
       "view": "Вид",
       "toggleSidebar": "Боковая панель",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "Показать оглавление",
       "reloadImages": "Обновить изображения",
       "showDeveloperTools": "Инструменты разработчика",
-      "reloadWindow": "Перезагрузить окно"
+      "reloadWindow": "Перезагрузить окно",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "Формат",
@@ -140,7 +131,8 @@
       "inlineCode": "Встроенный код",
       "inlineMath": "Встроенная формула",
       "hyperlink": "Гиперссылка",
-      "clearFormat": "Очистить форматирование"
+      "clearFormat": "Очистить форматирование",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "&Тема",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night Light",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "ulyssesLight": "Ulysses Light",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "О Typorea",
+      "checkUpdates": "Проверить обновления...",
+      "preferences": "Настройки",
+      "services": "Службы",
+      "hide": "Скрыть Typorea",
+      "hideOthers": "Скрыть остальные",
+      "showAll": "Показать все",
+      "quit": "Выйти из Typorea"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "Копировать путь",
       "showInFolder": "Показать в папке",
       "showInSideBar": "Показать на боковой панели"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "Поиск",
@@ -716,7 +723,18 @@
         "light": "Светлые",
         "dark": "Тёмные"
       },
-      "noResults": "Подходящих тем нет."
+      "noResults": "Подходящих тем нет.",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "Горячие клавиши",
@@ -826,7 +844,8 @@
       "findPrevious": "Найти ранее",
       "replace": "Заменить",
       "findInFolder": "Найти в папке",
-      "screenshot": "Снимок экрана"
+      "screenshot": "Снимок экрана",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "Заголовок 1",
@@ -894,7 +913,8 @@
       "reloadImages": "Обновить изображения",
       "textDirection": "Направление текста",
       "actualSize": "Реальный размер",
-      "devToggleDeveloperTools": "Переключить инструменты разработчика"
+      "devToggleDeveloperTools": "Переключить инструменты разработчика",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "Следующая вкладка",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "Переключить язык"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "Просмотреть изображение",
     "copyLink": "Копировать адрес ссылки",
     "resumed": "Режим редактирования включён. Автосохранение возобновлено."
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }

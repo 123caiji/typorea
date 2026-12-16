@@ -54,7 +54,8 @@
       "screenshot": "螢幕截圖",
       "lineEnding": "行結束符",
       "lineEndingCrlf": "CRLF(Windows)",
-      "lineEndingLf": "LF(Linux/Mac)"
+      "lineEndingLf": "LF(Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "段落",
@@ -103,17 +104,6 @@
       "about": "關於",
       "checkUpdates": "檢查更新"
     },
-    "typorea": {
-      "title": "關於",
-      "about": "關於 MarkText",
-      "checkUpdates": "檢查更新…",
-      "preferences": "偏好設定",
-      "services": "服務",
-      "hide": "隱藏 MarkText",
-      "hideOthers": "隱藏其他",
-      "showAll": "顯示全部",
-      "quit": "退出 MarkText"
-    },
     "view": {
       "view": "檢視",
       "toggleSidebar": "切換側邊欄",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "顯示目錄",
       "reloadImages": "重新載入圖片",
       "showDeveloperTools": "顯示開發者工具",
-      "reloadWindow": "重新載入視窗"
+      "reloadWindow": "重新載入視窗",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "格式",
@@ -140,7 +131,8 @@
       "inlineCode": "行內程式碼",
       "inlineMath": "行內數學",
       "hyperlink": "超連結",
-      "clearFormat": "清除格式"
+      "clearFormat": "清除格式",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "主題(&T)",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night 淺色",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses 淺色"
+      "ulyssesLight": "Ulysses 淺色",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "關於",
+      "about": "關於 Typorea",
+      "checkUpdates": "檢查更新…",
+      "preferences": "偏好設定",
+      "services": "服務",
+      "hide": "隱藏 Typorea",
+      "hideOthers": "隱藏其他",
+      "showAll": "顯示全部",
+      "quit": "退出 Typorea"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "複製路徑",
       "showInFolder": "在資料夾中顯示",
       "showInSideBar": "在側邊欄中顯示"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "搜尋",
@@ -716,7 +723,18 @@
         "light": "淺色",
         "dark": "深色"
       },
-      "noResults": "沒有符合的主題。"
+      "noResults": "沒有符合的主題。",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "按鍵綁定",
@@ -826,7 +844,8 @@
       "findPrevious": "尋找上一個",
       "replace": "取代",
       "findInFolder": "在資料夾中尋找",
-      "screenshot": "螢幕截圖"
+      "screenshot": "螢幕截圖",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "標題 1",
@@ -894,7 +913,8 @@
       "reloadImages": "重新載入圖片",
       "textDirection": "文字方向",
       "actualSize": "實際大小",
-      "devToggleDeveloperTools": "切換開發者工具"
+      "devToggleDeveloperTools": "切換開發者工具",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "向前循環",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "切換語言"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "檢視圖片",
     "copyLink": "複製連結位址",
     "resumed": "已切換至編輯模式，自動儲存已恢復。"
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }

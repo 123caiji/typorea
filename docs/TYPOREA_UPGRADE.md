@@ -192,3 +192,54 @@ pnpm --filter typorea test:unit # 单元测试
 > 说明：`native-keymap` / `ced` 原生模块需要 Visual Studio C++ Build Tools；
 > 安装 VS 2022 Build Tools 后执行 `pnpm rebuild-native` 即可启用原生功能（自动检测编码、原生快捷键映射）。
 > 这不影响编辑、预览、图片工作流与主题壁纸。
+
+---
+
+## 7. 视觉改版与品牌图标（2026-12-16 迭代）
+
+### 7.1 全新品牌图标 / Logo
+- 手绘 SVG 源：`packages/desktop/build/icons/typorea.svg`（深色极光圆角底 + 白色 T 字形 + 光标点）
+  与 `md.svg`（白纸折角 + 渐变 T 的 Markdown 文件图标）。
+- 全量替换：`build/icons/{16..512}x*/marktext.png|md.png`、`icon.png/ico/icns`、`md.ico/icns`、
+  `static/icon.*`、`logo-96px.png`、`logo-small.png`、关于页 `assets/images/logo.png`、`docs/assets/logo-small.png`。
+- Windows 窗口图标：`main/windows/editor.ts` 与 `setting.ts` 对非 macOS 设置 `static/icon.ico`；
+  Linux 使用 `logo-96px.png`。
+- 未保存文档的标题栏占位由 `MarkText` 改为 `Typorea`；`renderer/index.html` 的 `<title>` 改为 `Typorea`。
+
+### 7.2 默认浅色主题重做（`light`）
+- 色板：强调色 `#5b6cff`（靛蓝）、编辑区 `#fbfcff`、侧栏 `#f3f6fc`、标题 `#111827`、
+  正文 `#2f3646`、边框 `#e5eaf3`、代码块 `#f2f5fc / #334155`。
+- **关键修复**：`light` 分支此前只设置了 `--link-color` 与 `--blockquote-border-color`，没有把桌面端变量映射到
+  muya 的 kebab-case 变量（`--editor-color`、`--code-block-bg-color` 等），导致默认浅色下正文/代码块仍是 muya
+  内置旧色（#4d4d4d / 3% 灰底）。现已在 `util/theme.ts` 的 `case 'light'` 注入完整映射。
+
+### 7.3 默认深色主题重做（`dark`）
+- 深板岩底 `#0f1420`、侧栏 `#0b101b`、浮层 `#172033`、强调色 `#8b9cff`、标题 `#f1f6ff`、
+  代码块 `#172033 / #e6ebf7`、边框 `rgba(228,234,246,.13)`。
+- 启动底色映射同步更新（`common/theme.ts`）。
+
+### 7.4 全局内容与界面打磨（`assets/styles/typorea.css`）
+- 标题：收紧字距、统一 700 字重、优化级差；`h2` 增加细分隔线。
+- 代码/数学/图表块：12px 圆角卡片、细边框、柔和投影、1.7 行高；行内代码改为 6px 圆角胶囊。
+- 引用：淡色底 + 3px 圆角强调条；表格表头淡色底；图片 10px 圆角；图表预览卡片化。
+- 侧栏/大纲：`#f3f6fc` 底、加粗小标题、目录行 32px 高 + 8px 圆角、当前项高亮/加粗；
+  大纲面板展开使用同色系背景。
+- 滚动条改为细圆角样式。
+
+### 7.5 默认字体与排版
+- 编辑器字体栈：`Inter, Segoe UI, PingFang SC, Microsoft YaHei UI, Noto Sans SC, ...`；默认 `Segoe UI`。
+- 代码字体栈：`Consolas, Cascadia Code, JetBrains Mono, DejaVu Sans Mono, ...`；默认 `Consolas`。
+- 默认行高 1.6 → **1.7**（`static/preference.json`、schema、store 默认一致）。
+
+### 7.6 图表（Mermaid）观感
+- `packages/muya/src/utils/diagram/mermaid.ts` 初始化增加：
+  `themeVariables.fontFamily`、`fontSize: 14px`；`flowchart: { curve: 'basis', padding: 14 }`，
+  连线更顺滑、间距更舒展；图表容器卡片化。
+
+### 7.7 打包修复（Windows）
+- 打包版需先生成 `.min.json` 语言包：`pnpm minify-locales`（同时补齐了 12 个语言缺失的 29 个新 key；
+  修复品牌化时被误改的 `menu.typorea.*` → `menu.marktext.*` key，locale 校验 0 失配）。
+- `packages/desktop/package.json` 的 `optionalDependencies` 增加 `@vscode/ripgrep-*` 平台包，
+  避免 `@vscode/ripgrep` 在打包环境加载时因找不到平台二进制抛错导致 Electron 报错对话框。
+- 已构建并部署 Windows 解压版到 `D://software//ty//Typora`（旧版备份在
+  `D://software//ty//Typora_旧版MarkText备份_20261216`），并保留/迁移旧用户数据与最近文档。

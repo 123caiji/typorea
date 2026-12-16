@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="68" y1="52" x2="956" y2="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.52" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0a1022"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="150" y1="560" x2="880" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.48" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+    <linearGradient id="tmark" x1="512" y1="220" x2="512" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbe4ff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.12" r="0.72">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.88" cy="0.86" r="0.7">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="228" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="228" fill="url(#glowA)"/>
+  <rect x="32" y="32" width="960" height="960" rx="228" fill="url(#glowB)"/>
+  <rect x="54" y="54" width="916" height="916" rx="208" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="7"/>
+  <path d="M168 704 C 318 612, 460 760, 598 664 C 712 584, 796 500, 872 520" fill="none" stroke="url(#aurora)" stroke-opacity="0.55" stroke-width="46" stroke-linecap="round"/>
+  <path d="M286 292 H738" fill="none" stroke="url(#tmark)" stroke-width="122" stroke-linecap="round"/>
+  <path d="M512 316 V752" fill="none" stroke="url(#tmark)" stroke-width="116" stroke-linecap="round"/>
+  <circle cx="760" cy="714" r="58" fill="url(#aurora)"/>
+  <circle cx="760" cy="714" r="22" fill="#ffffff" fill-opacity="0.9"/>
+</svg>

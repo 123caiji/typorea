@@ -54,7 +54,8 @@
       "screenshot": "Schermafbeelding",
       "lineEnding": "Regeleinde",
       "lineEndingCrlf": "CRLF (Windows)",
-      "lineEndingLf": "LF (Linux/Mac)"
+      "lineEndingLf": "LF (Linux/Mac)",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "title": "Alinea",
@@ -103,17 +104,6 @@
       "about": "Over",
       "checkUpdates": "Controleer op updates"
     },
-    "typorea": {
-      "title": "MarkText",
-      "about": "Over MarkText",
-      "checkUpdates": "Controleer op updates...",
-      "preferences": "Voorkeuren",
-      "services": "Diensten",
-      "hide": "Verberg MarkText",
-      "hideOthers": "Verberg overige",
-      "showAll": "Toon alles",
-      "quit": "MarkText afsluiten"
-    },
     "view": {
       "view": "Weergave",
       "toggleSidebar": "Zijbalk in-/uitschakelen",
@@ -125,7 +115,8 @@
       "toggleTableOfContents": "Inhoudsopgave tonen",
       "reloadImages": "Afbeeldingen herladen",
       "showDeveloperTools": "Ontwikkelaarshulpmiddelen tonen",
-      "reloadWindow": "Venster herladen"
+      "reloadWindow": "Venster herladen",
+      "zenMode": "Zen Mode"
     },
     "format": {
       "format": "Opmaak",
@@ -140,7 +131,8 @@
       "inlineCode": "Inline code",
       "inlineMath": "Inline wiskunde",
       "hyperlink": "Hyperlink",
-      "clearFormat": "Opmaak wissen"
+      "clearFormat": "Opmaak wissen",
+      "organizeImages": "Organize Image Assets"
     },
     "theme": {
       "theme": "&Thema",
@@ -180,7 +172,21 @@
       "tokyoNight": "Tokyo Night",
       "tokyoNightLight": "Tokyo Night Light",
       "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "ulyssesLight": "Ulysses Light",
+      "midnightNeon": "Midnight Neon",
+      "auroraNight": "Aurora Night",
+      "sakuraLight": "Sakura Light"
+    },
+    "marktext": {
+      "title": "Typorea",
+      "about": "Over Typorea",
+      "checkUpdates": "Controleer op updates...",
+      "preferences": "Voorkeuren",
+      "services": "Diensten",
+      "hide": "Verberg Typorea",
+      "hideOthers": "Verberg overige",
+      "showAll": "Toon alles",
+      "quit": "Typorea afsluiten"
     }
   },
   "contextMenu": {
@@ -217,7 +223,8 @@
       "copyPath": "Pad kopiëren",
       "showInFolder": "Tonen in map",
       "showInSideBar": "Tonen in zijbalk"
-    }
+    },
+    "copyAsMarkdown": "Copy as Markdown"
   },
   "search": {
     "searchPlaceholder": "Zoeken",
@@ -716,7 +723,18 @@
         "light": "Licht",
         "dark": "Donker"
       },
-      "noResults": "Geen overeenkomende thema’s."
+      "noResults": "Geen overeenkomende thema’s.",
+      "background": {
+        "title": "Background wallpaper",
+        "image": "Wallpaper image",
+        "placeholder": "Absolute local path or an https:// image URL",
+        "choose": "Choose image",
+        "clear": "Clear",
+        "note": "The wallpaper is layered behind the editor on top of the active theme. Leave empty to disable.",
+        "opacity": "Image opacity",
+        "blur": "Blur",
+        "dim": "Dim overlay"
+      }
     },
     "keybindings": {
       "title": "Sneltoetsen",
@@ -826,7 +844,8 @@
       "findPrevious": "Vorige zoeken",
       "replace": "Vervangen",
       "findInFolder": "Zoeken in map",
-      "screenshot": "Schermafbeelding"
+      "screenshot": "Schermafbeelding",
+      "copyAsMarkdown": "Copy as Markdown"
     },
     "paragraph": {
       "heading1": "Kop 1",
@@ -894,7 +913,8 @@
       "reloadImages": "Afbeeldingen herladen",
       "textDirection": "Tekstrichting",
       "actualSize": "Werkelijke grootte",
-      "devToggleDeveloperTools": "Ontwikkelaarshulpmiddelen in-/uitschakelen"
+      "devToggleDeveloperTools": "Ontwikkelaarshulpmiddelen in-/uitschakelen",
+      "zenMode": "Toggle Zen Mode"
     },
     "tabs": {
       "cycleForward": "Volgende tabblad",
@@ -918,6 +938,9 @@
     },
     "spellchecker": {
       "switchLanguage": "Taal wisselen"
+    },
+    "image": {
+      "organize": "Organize Images into assets"
     }
   },
   "common": {
@@ -1044,5 +1067,19 @@
     "viewImage": "Afbeelding bekijken",
     "copyLink": "Linkadres kopiëren",
     "resumed": "De bewerkingsmodus is ingeschakeld. Automatisch opslaan is hervat."
+  },
+  "typorea": {
+    "organizeImages": {
+      "title": "Organize image assets",
+      "needSave": "Save the document first before organizing images.",
+      "readOnly": "This document is read-only.",
+      "copied": "Copied {count} image(s) to assets",
+      "already": "{count} already in assets",
+      "remote": "Skipped {count} remote image(s)",
+      "missing": "{count} missing ({list})",
+      "unused": "{count} unused file(s) in assets",
+      "none": "No local images to organize.",
+      "failed": "Organize images failed: {message}"
+    }
   }
 }
