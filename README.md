@@ -132,49 +132,23 @@ Only active, public GitHub sponsors are listed here. Thank you to our private sp
 
 ## Download and Installation
 
-![platform](https://img.shields.io/static/v1.svg?label=Platform&message=Linux%20x64%2Farm64%20|%20macOS%20x64%2Farm64%20|%20Windows%20x64%2Farm64&style=for-the-badge)
+Prebuilt packages are published on the [Releases page](https://github.com/123caiji/typorea/releases/latest).
 
-|               ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/mac-pass-sm.png)               |               ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/windows-pass-sm.png)               |              ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/linux-pass-sm.png)              |
-| :-----------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------: |
-| [![Download for macOS](https://img.shields.io/badge/macOS-Download-blue)](https://github.com/123caiji/typorea/releases/latest) | [![Download for Windows](https://img.shields.io/badge/Windows-Download-blue)](https://github.com/123caiji/typorea/releases/latest) | [![Download for Linux](https://img.shields.io/badge/Linux-Download-blue)](https://github.com/123caiji/typorea/releases/latest) |
-
-Want to see new features of the latest version? Please refer to [CHANGELOG](https://123caiji.github.io/typorea/docs/changelog).
-
-#### macOS
-
-Requires macOS 13 (Ventura) or later. Universal builds aren't published — pick the matching `arm64` or `x64` installer.
-
-You can either download the latest `marktext-mac-(arm64|x64)-%version%.dmg` from the [release page](https://github.com/123caiji/typorea/releases/latest) or install MarkText using [**homebrew cask**](https://github.com/caskroom/homebrew-cask). To use Homebrew-Cask you just need to have [Homebrew](https://brew.sh/) installed.
-
-```bash
-brew install --cask mark-text
-```
+| Platform | Package | Notes |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | `typorea-win-x64-<version>-setup.exe` | Installer (recommended): creates desktop / Start Menu shortcuts and associates `.md` / `.markdown` files with Typorea |
+| Windows 10 / 11 x64 | `typorea-win-x64-<version>.zip` | Portable: extract and run `typorea.exe` |
 
 #### Windows
 
-Requires Windows 10 or 11. Both x64 and arm64 installers are published — pick the architecture that matches your machine.
+1. Download `typorea-win-x64-<version>-setup.exe` from the [release page](https://github.com/123caiji/typorea/releases/latest) and run it.
+2. The build is not code-signed yet. If Windows SmartScreen shows “Windows protected your PC”, click **More info → Run anyway**.
+3. Follow the setup wizard (you can choose the installation directory). Desktop / Start Menu shortcuts and Markdown file associations are created automatically.
+4. Prefer a portable copy? Download the `.zip`, extract it anywhere and run `typorea.exe`.
 
-Simply download and install MarkText via the setup wizard (`marktext-win-(x64|arm64)-%version%-setup.exe`) and choose whether to install per-user or machine wide. Alternatively, install MarkText using a package manager such as [Chocolatey](https://chocolatey.org/) or [Winget](https://docs.microsoft.com/en-us/windows/package-manager/winget/).
+#### macOS / Linux
 
-To use Chocolatey, you need to have [Chocolatey](https://chocolatey.org/install) installed:
-
-```bash
-choco install marktext
-```
-
-To use Winget, you need to have [Winget](https://docs.microsoft.com/en-us/windows/package-manager/winget/#install-winget) installed:
-
-```bash
-winget install marktext
-```
-
-#### Linux
-
-Please follow the [Linux installation instructions](https://123caiji.github.io/typorea/docs/installation).
-
-#### Other
-
-All binaries for Linux, macOS and Windows can be downloaded from the [release page](https://github.com/123caiji/typorea/releases/latest). If a version is unavailable for your system, then please open an [issue](https://github.com/123caiji/typorea/issues).
+Prebuilt macOS and Linux packages are not published in this fork yet; build from source (see [Development](#development)).
 
 ## Development
 
