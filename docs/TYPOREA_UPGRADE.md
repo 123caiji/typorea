@@ -381,3 +381,12 @@ pnpm --filter typorea test:unit # 单元测试
 - 安装后的 exe 同样通过 CDP 冒烟（1160px、DOM 完整）。
 - 静默卸载 `/S`（4s）：安装目录、快捷方式、ProgId、卸载项全部清除；`.md/.markdown` 等关联恢复原状（测试前已备份 HKCU 相关值并在测试后核对还原）。
 - 未做代码签名（无证书）：他人首次运行会弹 SmartScreen，需点「更多信息 → 仍要运行」。
+
+### 11.4 GitHub Release（v0.25.0-dev）
+- 发布页：https://github.com/123caiji/typorea/releases/tag/v0.25.0-dev （非 draft、非 prerelease，`releases/latest` 正确跳转），tag 指向 main `1d502248`。
+- 资产：`typorea-win-x64-0.25.0-dev-setup.exe`（156,846,365 B）、`typorea-win-x64-0.25.0-dev.zip`（197,207,542 B）、`SHA256SUMS.txt`（200 B）；
+  GitHub API 记录的 asset `digest` 与本地 `sha256sum` 完全一致（setup `b61a370e…`、zip `5add9fb0…`）。
+- 上传方式：`curl --noproxy '*'` 直连 `uploads.github.com`（实测 1.0–1.3 MB/s；走 127.0.0.1 代理 CONNECT 不通）；
+  先 `gh release create --draft` 建草稿 → 逐个 POST 资产 → 用 `gh api -X PATCH … -F draft=false` 发布。
+- README「Download and Installation」由上游 macOS/Chocolatey/Winget 文案改为真实 Windows 包说明（main `1d502248`）。
+- 公开下载验证：`.../releases/latest` 302 → `tag/v0.25.0-dev`；公开资产链接 Content-Length = 156,846,365；`SHA256SUMS.txt` 公开可取回。
