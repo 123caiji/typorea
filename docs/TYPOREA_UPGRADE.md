@@ -351,3 +351,33 @@ pnpm --filter typorea test:unit # 单元测试
 - 真实文档实测（1536×900，部署版）：aurora-night 下 H2 近白、引用竖条/链接为紫色、代码块保持圆角卡片；
   `dracula / nord / light / aurora-night` 切换宽度全部 1160px。
 - 已更新部署 `D://software//ty//Typora`。
+
+---
+
+## 11. 分发给他人安装（Windows 安装包，2026-12-26）
+
+### 11.1 构建
+- 先 `pnpm minify-locales` 生成 14 个 `static/locales/*.min.json`，再 `electron-vite build` 产出 `out/`；
+  已安装 Electron 45.0.0 缓存，打包时用镜像环境变量：
+  `ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/`、
+  `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`、`CSC_IDENTITY_AUTO_DISCOVERY=false`，
+  在 `packages/desktop` 下执行 `electron-builder --win --x64 --publish never`（`npmRebuild:false`，跳过 electron-rebuild）。
+- 产物（`Typorea/dist/`）：
+  - `typorea-win-x64-0.25.0-dev-setup.exe`（约 150 MB，NSIS 安装包，**发给别人的就是它**）
+  - `typorea-win-x64-0.25.0-dev.zip`（约 188 MB，免安装 zip，解压即用）
+- 安装包内已包含：`resources/app.asar`（当前 `out/` 全部代码）、`resources/app.asar.unpacked/node_modules/@vscode/ripgrep-win32-x64/bin/rg.exe`、
+  `resources/static/locales/*.min.json`（14 个）、`resources/icons/{icon.ico,md.ico}`。
+
+### 11.2 安装脚本修复（`build/windows/installer.nsh`）
+- 品牌化后 exe 是 `typorea.exe`、打包应用名是 `typorea`（userData = `%APPDATA%\typorea`），但安装脚本仍写旧名：
+  - `MarkText.Document` / `Markdown` 的 `shell\open\command` 指向 `$INSTDIR\marktext.exe` → 改为 `$INSTDIR\typorea.exe`，否则别人安装后双击 `.md` 找不到程序；
+  - 卸载时清理的用户设置目录 `$APPDATA\marktext` → 改为 `$APPDATA\typorea`；
+  - ProgId `MarkText.Document` 保留（升级兼容），显示名改为 “Typorea Markdown Document”。
+
+### 11.3 验证（真实安装包）
+- 解包版 `dist/win-unpacked/typorea.exe`：CDP 启动 `temp/smoke.md`，标题 `smoke.md - Typorea`、编辑区/侧栏/主题注入齐全、宽度 1160px、标题/代码块/引用/表格渲染正常。
+- 静默安装 `/S /D=%TEMP%\ty-install-test`（20s，exit 0）：文件、桌面/开始菜单快捷方式、卸载器 `Uninstall typorea.exe` 均生成；
+  注册表 `HKCU\Software\Classes\MarkText.Document\shell\open\command` 与 `Markdown\shell\open\command` 均指向 `<安装目录>\typorea.exe "%1"`，图标指向 `<安装目录>\resources\icons\md.ico,0`。
+- 安装后的 exe 同样通过 CDP 冒烟（1160px、DOM 完整）。
+- 静默卸载 `/S`（4s）：安装目录、快捷方式、ProgId、卸载项全部清除；`.md/.markdown` 等关联恢复原状（测试前已备份 HKCU 相关值并在测试后核对还原）。
+- 未做代码签名（无证书）：他人首次运行会弹 SmartScreen，需点「更多信息 → 仍要运行」。
